@@ -1017,7 +1017,7 @@ export function BookingDetailTrackerPage({ bookingRef }: { bookingRef?: string }
             <div className="rounded-2xl border border-emerald-300 bg-emerald-50/70 p-5 dark:border-emerald-800 dark:bg-emerald-950/30">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
                 <KeyRound className="h-4 w-4" />
-                <span>Customer-Only Dual-OTP Security Vault</span>
+                <span>Customer-Only Dual-OTP Vault (Demo Simulation Only)</span>
               </div>
               <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="rounded-xl border border-emerald-200 bg-white p-4 dark:border-emerald-900 dark:bg-slate-900">

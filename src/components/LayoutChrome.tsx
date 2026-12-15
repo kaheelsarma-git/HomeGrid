@@ -25,6 +25,7 @@ import { HomeGridLogo } from './BrandMark.tsx';
 export function LayoutChrome({ children }: { children: React.ReactNode }) {
   const {
     demoMode,
+    dataProviderMode,
     demoAccounts,
     user,
     loginDemoAccount,
@@ -64,7 +65,9 @@ export function LayoutChrome({ children }: { children: React.ReactNode }) {
               <span className="font-semibold text-amber-800 dark:text-amber-400">DEMO MODE</span>
               <span className="hidden sm:inline text-slate-600 dark:text-slate-400">·</span>
               <span className="hidden lg:inline text-slate-700 dark:text-slate-300">
-                Sample Pakistani Marketplace Data (No Real Payments / CNICs)
+                {dataProviderMode === 'local-demo'
+                  ? 'Local Browser Demo Storage (Does not sync across devices · No Real Payments / CNICs)'
+                  : 'Sample Pakistani Marketplace Data (No Real Payments / CNICs)'}
               </span>
             </div>
 

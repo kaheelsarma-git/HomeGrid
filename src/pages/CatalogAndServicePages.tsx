@@ -324,7 +324,7 @@ export function ServicesCatalogPage({ initialFilter }: { initialFilter?: string 
 }
 
 export function ServiceDetailPage({ serviceId }: { serviceId?: string }) {
-  const { services, categories, navigate, setPreselectedServiceForBooking } = useHomeGrid();
+  const { services, categories, navigate, setPreselectedServiceForBooking, apiFetch } = useHomeGrid();
   const [detail, setDetail] = useState<{
     service: ServiceItem;
     eligibleWorkers: WorkerProfile[];
@@ -342,15 +342,30 @@ export function ServiceDetailPage({ serviceId }: { serviceId?: string }) {
   useEffect(() => {
     const id = serviceId || fallbackService?.id;
     if (!id) return;
+    const controller = new AbortController();
     setLoading(true);
-    fetch(`/api/services/${encodeURIComponent(id)}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (data && data.service) setDetail(data);
-        setLoading(false);
+    apiFetch<{
+      service?: ServiceItem;
+      eligibleWorkers?: WorkerProfile[];
+      reviews?: Review[];
+      related?: ServiceItem[];
+    }>(`/api/services/${encodeURIComponent(id)}`, { signal: controller.signal })
+      .then((res) => {
+        if (!controller.signal.aborted && res.ok && res.data?.service) {
+          setDetail({
+            service: res.data.service,
+            eligibleWorkers: res.data.eligibleWorkers ?? [],
+            reviews: res.data.reviews ?? [],
+            related: res.data.related ?? [],
+          });
+        }
+        if (!controller.signal.aborted) setLoading(false);
       })
-      .catch(() => setLoading(false));
-  }, [serviceId, fallbackService?.id]);
+      .catch(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+    return () => controller.abort();
+  }, [apiFetch, serviceId, fallbackService?.id]);
 
   const srv = detail?.service ?? fallbackService;
   if (!srv) {

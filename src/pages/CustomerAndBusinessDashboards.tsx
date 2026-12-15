@@ -49,17 +49,24 @@ export function CustomerDashboardPage({ initialTab }: { initialTab?: string }) {
     notifications: NotificationItem[];
   } | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [selectedInvoice, setSelectedInvoice] = useState<DigitalInvoice | null>(null);
 
   const loadDashboard = useCallback(async () => {
     if (!user) {
       setLoading(false);
+      setLoadError(null);
       return;
     }
     setLoading(true);
-    const res = await apiFetch<NonNullable<typeof data>>('/api/dashboard/customer');
+    setLoadError(null);
+    const res = await apiFetch<NonNullable<typeof data> & { error?: string }>('/api/dashboard/customer');
     setLoading(false);
-    if (res.ok) setData(res.data);
+    if (res.ok) {
+      setData(res.data);
+    } else {
+      setLoadError(res.data?.error || 'Could not load your customer dashboard records.');
+    }
   }, [apiFetch, user]);
 
   useEffect(() => {
@@ -180,6 +187,17 @@ export function CustomerDashboardPage({ initialTab }: { initialTab?: string }) {
 
       {loading ? (
         <p className="py-8 text-center text-sm text-slate-500">Loading your HomeGrid records...</p>
+      ) : loadError ? (
+        <div className="rounded-2xl border border-red-300 bg-red-50 p-6 text-center space-y-3 dark:border-red-800 dark:bg-red-950/40">
+          <p className="text-sm font-semibold text-red-900 dark:text-red-200">{loadError}</p>
+          <button
+            type="button"
+            onClick={() => void loadDashboard()}
+            className="rounded-lg bg-[#0F172A] px-4 py-2 text-xs font-bold text-white dark:bg-emerald-600"
+          >
+            Retry Loading Dashboard
+          </button>
+        </div>
       ) : (
         <>
           {tab === 'bookings' && (
@@ -443,16 +461,23 @@ export function BusinessDashboardPage() {
     bookings: Booking[];
   } | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   const loadBusiness = useCallback(async () => {
     if (!user || !['business', 'admin'].includes(user.role)) {
       setLoading(false);
+      setLoadError(null);
       return;
     }
     setLoading(true);
-    const res = await apiFetch<NonNullable<typeof data>>('/api/dashboard/business');
+    setLoadError(null);
+    const res = await apiFetch<NonNullable<typeof data> & { error?: string }>('/api/dashboard/business');
     setLoading(false);
-    if (res.ok) setData(res.data);
+    if (res.ok) {
+      setData(res.data);
+    } else {
+      setLoadError(res.data?.error || 'Could not load commercial account details.');
+    }
   }, [apiFetch, user]);
 
   useEffect(() => {
@@ -480,8 +505,25 @@ export function BusinessDashboardPage() {
     );
   }
 
-  if (loading || !data) {
+  if (loading) {
     return <div className="py-14 text-center text-sm text-slate-500">Loading commercial account...</div>;
+  }
+
+  if (loadError || !data) {
+    return (
+      <div className="mx-auto max-w-xl px-4 py-14 text-center space-y-3">
+        <p className="text-sm font-semibold text-red-700 dark:text-red-300">
+          {loadError || 'Commercial account data could not be loaded.'}
+        </p>
+        <button
+          type="button"
+          onClick={() => void loadBusiness()}
+          className="rounded-lg bg-[#0F172A] px-4 py-2 text-xs font-bold text-white dark:bg-emerald-600"
+        >
+          Retry
+        </button>
+      </div>
+    );
   }
 
   const acc = data.account;

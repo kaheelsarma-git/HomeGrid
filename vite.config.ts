@@ -1,17 +1,39 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import fs from 'fs';
-import path from 'path';
-import {defineConfig} from 'vite';
+import fs from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { defineConfig } from 'vite';
+
+const currentFile = fileURLToPath(import.meta.url);
+const currentDirectory = dirname(currentFile);
+
+export function shouldDisableHmr(): boolean {
+  if (process.env.HOMEGRID_ENABLE_HMR === 'true') {
+    return false;
+  }
+  if (process.env.DISABLE_HMR === 'true' || process.env.HOMEGRID_DISABLE_HMR === 'true') {
+    return true;
+  }
+  const appUrl = process.env.APP_URL;
+  if (appUrl && appUrl !== 'MY_APP_URL') {
+    return true;
+  }
+  if (process.env.K_SERVICE || process.env.CLOUD_RUN_JOB) {
+    return true;
+  }
+  return false;
+}
 
 export default defineConfig(() => {
+  const disableHmr = shouldDisableHmr();
+
   return {
     plugins: [
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // "/src/assets/images/..." still resolve in production builds.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -19,26 +41,24 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
+          const distDir = resolve(currentDirectory, 'dist');
+          const srcAssets = resolve(currentDirectory, 'src/assets');
+          const distAssets = resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+            fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
           }
         },
       },
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': resolve(currentDirectory, '.'),
       },
     },
     server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
-      hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+      hmr: disableHmr ? false : true,
+      ws: disableHmr ? false : {},
+      watch: disableHmr ? null : {},
     },
   };
 });

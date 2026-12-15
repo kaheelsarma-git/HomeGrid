@@ -81,6 +81,7 @@ export function AdminPortalPage({ initialTab }: { initialTab?: string }) {
   const [tab, setTab] = useState<'overview' | 'vetting' | 'support' | 'warranties' | 'finance' | 'catalog'>(defaultTab);
   const [data, setData] = useState<AdminOverviewData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [vetFilter, setVetFilter] = useState<string>('all');
   const [selectedApp, setSelectedApp] = useState<VerificationApplication | null>(null);
   const [skillsScore, setSkillsScore] = useState<number>(88);
@@ -95,19 +96,25 @@ export function AdminPortalPage({ initialTab }: { initialTab?: string }) {
   const loadAdmin = useCallback(async () => {
     if (!user || !['admin', 'verification_officer', 'support_agent', 'finance_manager'].includes(user.role)) {
       setLoading(false);
+      setLoadError(null);
       return;
     }
     setLoading(true);
-    const res = await apiFetch<AdminOverviewData>('/api/admin/overview');
+    setLoadError(null);
+    const res = await apiFetch<AdminOverviewData & { error?: string }>('/api/admin/overview');
     setLoading(false);
     if (res.ok) {
       setData(res.data);
-      if (!selectedApp && res.data.verifications.length > 0) {
-        const pending = res.data.verifications.find((v) => v.status !== 'approved') ?? res.data.verifications[0];
-        setSelectedApp(pending);
-      }
+      setSelectedApp((prev) => {
+        if (prev) {
+          return res.data.verifications.find((v) => v.id === prev.id) ?? prev;
+        }
+        return res.data.verifications.find((v) => v.status !== 'approved') ?? res.data.verifications[0] ?? null;
+      });
+    } else {
+      setLoadError(res.data?.error || 'Could not load HomeGrid Operations Console.');
     }
-  }, [apiFetch, user, selectedApp]);
+  }, [apiFetch, user]);
 
   useEffect(() => {
     void loadAdmin();
@@ -157,8 +164,25 @@ export function AdminPortalPage({ initialTab }: { initialTab?: string }) {
     );
   }
 
-  if (loading || !data) {
+  if (loading) {
     return <div className="py-14 text-center text-sm text-slate-500">Loading operations console...</div>;
+  }
+
+  if (loadError || !data) {
+    return (
+      <div className="mx-auto max-w-xl px-4 py-14 text-center space-y-3">
+        <p className="text-sm font-semibold text-red-700 dark:text-red-300">
+          {loadError || 'Operations console could not be loaded.'}
+        </p>
+        <button
+          type="button"
+          onClick={() => void loadAdmin()}
+          className="rounded-lg bg-[#0F172A] px-4 py-2 text-xs font-bold text-white dark:bg-emerald-600"
+        >
+          Retry Loading Operations Console
+        </button>
+      </div>
+    );
   }
 
   const handleVerificationDecision = async (appId: string, decision: VerificationStatus) => {

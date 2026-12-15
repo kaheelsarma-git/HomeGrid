@@ -1,4 +1,6 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { getHomeGridDataProvider, type DataProviderMode } from '../data/index.ts';
+import { loadSavedDemoSession, saveDemoSession } from '../data/localDemoStorage.ts';
 import type {
   CityCoverage,
   DemoAccount,
@@ -43,6 +45,59 @@ export interface RouteState {
   subTab?: string;
 }
 
+const VALID_VIEWS = new Set<AppView>([
+  'home',
+  'services',
+  'service-detail',
+  'professionals',
+  'worker-profile',
+  'book',
+  'booking-detail',
+  'customer-dashboard',
+  'worker-dashboard',
+  'business-dashboard',
+  'admin',
+  'become-a-pro',
+  'how-it-works',
+  'trust-safety',
+  'pricing',
+  'warranty',
+  'support',
+  'about',
+  'contact',
+  'legal',
+  'demo-scenarios',
+]);
+
+function parseRouteFromPathname(pathname: string): RouteState {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/') return { view: 'home' };
+  const parts = clean.slice(1).split('/').map((p) => {
+    try {
+      return decodeURIComponent(p);
+    } catch {
+      return p;
+    }
+  });
+  const candidate = parts[0] as AppView;
+  if (VALID_VIEWS.has(candidate)) {
+    return {
+      view: candidate,
+      param: parts[1] || undefined,
+      subTab: parts[2] || undefined,
+    };
+  }
+  return { view: 'not-found' };
+}
+
+function routeToPathname(route: RouteState): string {
+  if (route.view === 'home') return '/';
+  const segments = [encodeURIComponent(route.view)];
+  if (route.param) segments.push(encodeURIComponent(route.param));
+  if (route.subTab) segments.push(encodeURIComponent(route.subTab));
+  return `/${segments.join('/')}`;
+}
+
 export interface SessionUser {
   id: string;
   name: string;
@@ -85,6 +140,8 @@ interface HomeGridContextValue {
   loading: boolean;
   error: string | null;
   demoMode: boolean;
+  dataProviderMode: DataProviderMode;
+  storageDescription: string;
   settings: PlatformSettings | null;
   cities: CityCoverage[];
   categories: ServiceCategory[];
@@ -140,9 +197,16 @@ interface HomeGridContextValue {
 const HomeGridContext = createContext<HomeGridContextValue | null>(null);
 
 export function HomeGridProvider({ children }: { children: React.ReactNode }) {
+  const provider = useMemo(() => getHomeGridDataProvider(), []);
+  const initialSession = useMemo(
+    () => (provider.mode === 'local-demo' ? loadSavedDemoSession() : null),
+    [provider.mode]
+  );
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [bootstrap, setBootstrap] = useState<BootstrapPayload | null>(null);
+  const [storageDescription, setStorageDescription] = useState<string>(provider.storageDescription);
 
   const [selectedCityId, setSelectedCityId] = useState<string>('city-multan');
   const [selectedLocality, setSelectedLocality] = useState<string>('DHA Multan');
@@ -155,9 +219,11 @@ export function HomeGridProvider({ children }: { children: React.ReactNode }) {
     }
   });
 
-  const [route, setRoute] = useState<RouteState>({ view: 'home' });
-  const [token, setToken] = useState<string | null>(null);
-  const [user, setUser] = useState<SessionUser | null>(null);
+  const [route, setRoute] = useState<RouteState>(() =>
+    typeof window !== 'undefined' ? parseRouteFromPathname(window.location.pathname) : { view: 'home' }
+  );
+  const [token, setToken] = useState<string | null>(initialSession?.token ?? null);
+  const [user, setUser] = useState<SessionUser | null>(initialSession?.user ?? null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [assistModalOpen, setAssistModalOpen] = useState(false);
   const [scenariosModalOpen, setScenariosModalOpen] = useState(false);
@@ -165,12 +231,38 @@ export function HomeGridProvider({ children }: { children: React.ReactNode }) {
   const [preselectedWorkerForBooking, setPreselectedWorkerForBooking] = useState<string | null>(null);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
+  const toastTimersRef = React.useRef<number[]>([]);
+  const mountedRef = React.useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    const handlePopState = () => {
+      if (typeof window !== 'undefined') {
+        setRoute(parseRouteFromPathname(window.location.pathname));
+      }
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      mountedRef.current = false;
+      window.removeEventListener('popstate', handlePopState);
+      for (const timerId of toastTimersRef.current) {
+        window.clearTimeout(timerId);
+      }
+      toastTimersRef.current = [];
+    };
+  }, []);
+
   const pushToast = useCallback((type: ToastItem['type'], message: string) => {
+    if (!mountedRef.current) return;
     const id = `tst-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
     setToasts((prev) => [...prev, { id, type, message }]);
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
+    const timerId = window.setTimeout(() => {
+      if (mountedRef.current) {
+        setToasts((prev) => prev.filter((t) => t.id !== id));
+      }
+      toastTimersRef.current = toastTimersRef.current.filter((x) => x !== timerId);
     }, 4200);
+    toastTimersRef.current.push(timerId);
   }, []);
 
   useEffect(() => {
@@ -193,95 +285,107 @@ export function HomeGridProvider({ children }: { children: React.ReactNode }) {
   const toggleDarkMode = useCallback(() => setDarkMode((d) => !d), []);
 
   const navigate = useCallback((view: AppView, param?: string, subTab?: string) => {
-    setRoute({ view, param, subTab });
+    const nextRoute: RouteState = { view, param, subTab };
+    setRoute(nextRoute);
+    if (typeof window !== 'undefined') {
+      const targetPath = routeToPathname(nextRoute);
+      if (window.location.pathname !== targetPath) {
+        try {
+          window.history.pushState(nextRoute, '', targetPath);
+        } catch {
+          // ignore history errors
+        }
+      }
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const apiFetch = useCallback(
     async <T = unknown,>(url: string, init?: RequestInit): Promise<{ ok: boolean; status: number; data: T }> => {
-      const headers = new Headers(init?.headers || {});
-      if (!headers.has('Content-Type') && init?.body && typeof init.body === 'string') {
-        headers.set('Content-Type', 'application/json');
-      }
-      if (token) {
-        headers.set('Authorization', `Bearer ${token}`);
-      }
-      const res = await fetch(url, { ...init, headers });
-      let data = {} as T;
-      try {
-        data = (await res.json()) as T;
-      } catch {
-        data = {} as T;
-      }
-      return { ok: res.ok, status: res.status, data };
+      return provider.request<T>(url, init, token);
     },
-    [token]
+    [provider, token]
   );
 
-  const refreshBootstrap = useCallback(async () => {
-    try {
-      const res = await fetch('/api/bootstrap');
-      if (!res.ok) throw new Error('Unable to load HomeGrid marketplace data.');
-      const payload = (await res.json()) as BootstrapPayload;
-      setBootstrap(payload);
-      setError(null);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Network error loading marketplace.');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const refreshBootstrap = useCallback(
+    async (retryCount = 0): Promise<void> => {
+      try {
+        await provider.initialize();
+        const res = await provider.request<BootstrapPayload & { error?: string }>('/api/bootstrap', undefined, token);
+        if (!res.ok || !res.data || !Array.isArray(res.data.services)) {
+          throw new Error(res.data?.error || `Unable to load HomeGrid marketplace data (HTTP ${res.status}).`);
+        }
+        if (mountedRef.current) {
+          setBootstrap(res.data);
+          setStorageDescription(provider.storageDescription);
+          setError(null);
+          setLoading(false);
+        }
+      } catch (err) {
+        if (retryCount < 1 && mountedRef.current) {
+          await new Promise((r) => window.setTimeout(r, 450));
+          if (mountedRef.current) {
+            await refreshBootstrap(retryCount + 1);
+            return;
+          }
+        }
+        if (mountedRef.current) {
+          setError(err instanceof Error ? err.message : 'Unable to initialize HomeGrid marketplace.');
+          setLoading(false);
+        }
+      }
+    },
+    [provider, token]
+  );
 
   useEffect(() => {
-    void refreshBootstrap();
+    void refreshBootstrap(0);
   }, [refreshBootstrap]);
+
+  const persistSessionIfLocal = useCallback(
+    (nextToken: string | null, nextUser: SessionUser | null) => {
+      if (provider.mode === 'local-demo') {
+        saveDemoSession(nextToken && nextUser ? { token: nextToken, user: nextUser } : null);
+      }
+    },
+    [provider.mode]
+  );
 
   const loginDemoAccount = useCallback(
     async (email: string): Promise<SessionUser | null> => {
-      try {
-        const res = await fetch('/api/auth/demo-login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email }),
-        });
-        const data = (await res.json()) as { token?: string; user?: SessionUser; error?: string };
-        if (!res.ok || !data.token || !data.user) {
-          pushToast('error', data.error || 'Demo login failed.');
-          return null;
-        }
-        setToken(data.token);
-        setUser(data.user);
-        pushToast('success', `Signed in as ${data.user.name} (${data.user.roleLabel})`);
-        return data.user;
-      } catch {
-        pushToast('error', 'Network error during demo login.');
+      const res = await provider.request<{ token?: string; user?: SessionUser; error?: string }>('/api/auth/demo-login', {
+        method: 'POST',
+        body: JSON.stringify({ email }),
+      });
+      if (!res.ok || !res.data.token || !res.data.user) {
+        pushToast('error', res.data.error || 'Demo login failed.');
         return null;
       }
+      setToken(res.data.token);
+      setUser(res.data.user);
+      persistSessionIfLocal(res.data.token, res.data.user);
+      pushToast('success', `Signed in as ${res.data.user.name} (${res.data.user.roleLabel})`);
+      return res.data.user;
     },
-    [pushToast]
+    [persistSessionIfLocal, provider, pushToast]
   );
 
   const loginWithCredentials = useCallback(
     async (email: string, password: string) => {
-      try {
-        const res = await fetch('/api/auth/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, password }),
-        });
-        const data = (await res.json()) as { token?: string; user?: SessionUser; error?: string };
-        if (!res.ok || !data.token || !data.user) {
-          return { ok: false, error: data.error || 'Invalid credentials.' };
-        }
-        setToken(data.token);
-        setUser(data.user);
-        pushToast('success', `Welcome back, ${data.user.name}`);
-        return { ok: true };
-      } catch {
-        return { ok: false, error: 'Network error.' };
+      const res = await provider.request<{ token?: string; user?: SessionUser; error?: string }>('/api/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ email, password }),
+      });
+      if (!res.ok || !res.data.token || !res.data.user) {
+        return { ok: false, error: res.data.error || 'Invalid credentials.' };
       }
+      setToken(res.data.token);
+      setUser(res.data.user);
+      persistSessionIfLocal(res.data.token, res.data.user);
+      pushToast('success', `Welcome back, ${res.data.user.name}`);
+      return { ok: true };
     },
-    [pushToast]
+    [persistSessionIfLocal, provider, pushToast]
   );
 
   const registerAccount = useCallback(
@@ -294,36 +398,32 @@ export function HomeGridProvider({ children }: { children: React.ReactNode }) {
       city?: string;
       locality?: string;
     }) => {
-      try {
-        const res = await fetch('/api/auth/register', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-        const data = (await res.json()) as { token?: string; user?: SessionUser; error?: string };
-        if (!res.ok || !data.token || !data.user) {
-          return { ok: false, error: data.error || 'Registration failed.' };
-        }
-        setToken(data.token);
-        setUser(data.user);
-        await refreshBootstrap();
-        pushToast('success', `Account created for ${data.user.name}`);
-        return { ok: true };
-      } catch {
-        return { ok: false, error: 'Network error during registration.' };
+      const res = await provider.request<{ token?: string; user?: SessionUser; error?: string }>('/api/auth/register', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok || !res.data.token || !res.data.user) {
+        return { ok: false, error: res.data.error || 'Registration failed.' };
       }
+      setToken(res.data.token);
+      setUser(res.data.user);
+      persistSessionIfLocal(res.data.token, res.data.user);
+      await refreshBootstrap();
+      pushToast('success', `Account created for ${res.data.user.name}`);
+      return { ok: true };
     },
-    [pushToast, refreshBootstrap]
+    [persistSessionIfLocal, provider, pushToast, refreshBootstrap]
   );
 
   const logout = useCallback(() => {
     setToken(null);
     setUser(null);
+    persistSessionIfLocal(null, null);
     pushToast('info', 'Signed out of HomeGrid.');
     if (['customer-dashboard', 'worker-dashboard', 'business-dashboard', 'admin'].includes(route.view)) {
       navigate('home');
     }
-  }, [navigate, pushToast, route.view]);
+  }, [navigate, persistSessionIfLocal, pushToast, route.view]);
 
   const resetDemoData = useCallback(async () => {
     const res = await apiFetch<{ ok: boolean; message?: string }>('/api/demo/reset', { method: 'POST' });
@@ -339,7 +439,11 @@ export function HomeGridProvider({ children }: { children: React.ReactNode }) {
     async (code: string) => {
       const scenario = bootstrap?.scenarios.find((s) => s.code === code);
       if (!scenario) return;
-      await apiFetch(`/api/demo/scenarios/${code}/init`, { method: 'POST' });
+      const initRes = await apiFetch(`/api/demo/scenarios/${code}/init`, { method: 'POST' });
+      if (!initRes.ok) {
+        pushToast('error', `Could not initialize Scenario ${code}.`);
+        return;
+      }
       const targetAcc = bootstrap?.demoAccounts.find((a) => a.role === scenario.recommendedRole);
       if (targetAcc) {
         await loginDemoAccount(targetAcc.email);
@@ -356,7 +460,9 @@ export function HomeGridProvider({ children }: { children: React.ReactNode }) {
       value={{
         loading,
         error,
-        demoMode: bootstrap?.demoMode ?? true,
+        demoMode: bootstrap?.demoMode ?? provider.mode === 'local-demo',
+        dataProviderMode: provider.mode,
+        storageDescription,
         settings: bootstrap?.settings ?? null,
         cities: bootstrap?.cities ?? [],
         categories: bootstrap?.categories ?? [],

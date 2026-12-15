@@ -1,8 +1,9 @@
 import crypto from 'node:crypto';
+import fs from 'node:fs';
+import http from 'node:http';
 import path from 'node:path';
 import dotenv from 'dotenv';
-import express from 'express';
-import { createServer as createViteServer } from 'vite';
+import express, { type NextFunction, type Request, type Response } from 'express';
 import {
   attachOptionalAuth,
   hashPasswordScrypt,
@@ -18,8 +19,44 @@ import type { Booking, BookingStatus, PaymentMethod, ServiceItem, UserRole, Veri
 
 dotenv.config();
 
-const PORT = Number(process.env.PORT) || 3000;
-const DEMO_MODE = process.env.DEMO_MODE !== 'false';
+function resolvePort(): number {
+  const portFlagIdx = process.argv.indexOf('--port');
+  const cliPortRaw = portFlagIdx !== -1 ? process.argv[portFlagIdx + 1] : undefined;
+  const raw = cliPortRaw ?? process.env.PORT ?? '3000';
+  const parsed = Number(raw);
+  if (!Number.isInteger(parsed) || parsed < 1 || parsed > 65535) {
+    throw new Error(`Invalid server port "${raw}". Expected an integer between 1 and 65535.`);
+  }
+  return parsed;
+}
+
+function resolveHost(): string {
+  const hostFlagIdx = process.argv.indexOf('--host');
+  const cliHost = hostFlagIdx !== -1 ? process.argv[hostFlagIdx + 1] : undefined;
+  return cliHost && !cliHost.startsWith('-') ? cliHost : '0.0.0.0';
+}
+
+function shouldDisableHmr(): boolean {
+  if (process.env.HOMEGRID_ENABLE_HMR === 'true') {
+    return false;
+  }
+  if (process.env.DISABLE_HMR === 'true' || process.env.HOMEGRID_DISABLE_HMR === 'true') {
+    return true;
+  }
+  const appUrl = process.env.APP_URL;
+  if (appUrl && appUrl !== 'MY_APP_URL') {
+    return true;
+  }
+  if (process.env.K_SERVICE || process.env.CLOUD_RUN_JOB) {
+    return true;
+  }
+  return false;
+}
+
+const PORT = resolvePort();
+const HOST = resolveHost();
+const IS_PRODUCTION = process.env.NODE_ENV === 'production';
+const DEMO_MODE = process.env.HOMEGRID_DEMO_MODE !== 'false' && process.env.DEMO_MODE !== 'false';
 
 function sanitizeBookingForUser(booking: Booking, req: AuthenticatedRequest) {
   const user = req.user;
@@ -51,7 +88,40 @@ async function startServer(): Promise<void> {
 
   // ================= PUBLIC DISCOVERY & CATALOG =================
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, demoMode: DEMO_MODE, serviceCount: store.db.services.length });
+    res.json({
+      status: 'ok',
+      ok: true,
+      application: 'HomeGrid',
+      mode: DEMO_MODE ? 'demo' : 'production',
+      demoMode: DEMO_MODE,
+      hmrDisabled: shouldDisableHmr(),
+      serviceCount: store.db.services.length,
+    });
+  });
+
+  app.get('/api/ready', (_req, res) => {
+    const db = store.db;
+    const ready =
+      Array.isArray(db.services) &&
+      db.services.length > 0 &&
+      Array.isArray(db.categories) &&
+      db.categories.length > 0 &&
+      Array.isArray(db.cities) &&
+      db.cities.length > 0;
+    if (!ready) {
+      res.status(503).json({ ready: false, error: 'HomeGrid catalog not initialized.' });
+      return;
+    }
+    res.json({
+      ready: true,
+      application: 'HomeGrid',
+      mode: DEMO_MODE ? 'demo' : 'production',
+      counts: {
+        categories: db.categories.length,
+        services: db.services.length,
+        workers: db.workers.length,
+      },
+    });
   });
 
   app.get('/api/bootstrap', (_req, res) => {
@@ -1524,27 +1594,156 @@ async function startServer(): Promise<void> {
     }
   });
 
-  // ================= VITE DEV / STATIC PROD =================
-  if (process.env.NODE_ENV !== 'production') {
+  // Return structured JSON 404 for unknown API routes before SPA fallback
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'API endpoint not found.' });
+  });
+
+  // Centralized JSON error middleware (never leak raw stack traces)
+  app.use((err: Error & { status?: number; type?: string }, _req: Request, res: Response, _next: NextFunction) => {
+    if (err.type === 'entity.parse.failed') {
+      res.status(400).json({ error: 'Malformed JSON request payload.' });
+      return;
+    }
+    const status = typeof err.status === 'number' && err.status >= 400 && err.status < 600 ? err.status : 500;
+    res.status(status).json({ error: status === 500 ? 'Internal server error.' : err.message });
+  });
+
+  // Single HTTP server shared by Express API + optional Vite middleware
+  const httpServer = http.createServer(app);
+  let viteServer: { close: () => Promise<void> } | null = null;
+  const disableHmr = shouldDisableHmr();
+
+  if (!IS_PRODUCTION) {
+    if (disableHmr) {
+      // Vite 8 injects /@vite/client and creates a WebSocket connection inside client.mjs even when
+      // hmr/ws are false. Serving a clean zero-WebSocket compatibility module preserves updateStyle,
+      // removeStyle, createHotContext, and injectQuery for Tailwind & React without opening WSS sockets
+      // across reverse proxies that close HMR upgrades.
+      const noHmrViteClientModule = `
+const sheetsMap = new Map();
+function updateStyle(id, content) {
+  if (typeof document === 'undefined') return;
+  let style = sheetsMap.get(id);
+  if (!style) {
+    style = document.createElement('style');
+    style.setAttribute('type', 'text/css');
+    style.setAttribute('data-vite-dev-id', id);
+    style.textContent = content;
+    document.head.appendChild(style);
+  } else {
+    style.textContent = content;
+  }
+  sheetsMap.set(id, style);
+}
+function removeStyle(id) {
+  if (typeof document === 'undefined') return;
+  document
+    .querySelectorAll('link[rel="stylesheet"][data-vite-dev-id="' + CSS.escape(id) + '"]')
+    .forEach((el) => el.remove());
+  const style = sheetsMap.get(id);
+  if (style && style.parentNode) {
+    style.parentNode.removeChild(style);
+  }
+  sheetsMap.delete(id);
+}
+function createHotContext() {
+  const data = {};
+  const noop = () => {};
+  return {
+    get data() {
+      return data;
+    },
+    accept: noop,
+    acceptExports: noop,
+    dispose: noop,
+    prune: noop,
+    invalidate: noop,
+    decline: noop,
+    on: noop,
+    off: noop,
+    send: noop,
+  };
+}
+function injectQuery(url, queryToInject) {
+  if (!url || (url[0] !== '.' && url[0] !== '/')) return url;
+  const pathname = url.replace(/[?#].*$/, '');
+  const parsed = new URL(url, 'http://vite.dev');
+  return pathname + '?' + queryToInject + (parsed.search ? '&' + parsed.search.slice(1) : '') + (parsed.hash || '');
+}
+class ErrorOverlay extends HTMLElement {}
+export { ErrorOverlay, createHotContext, injectQuery, removeStyle, updateStyle };
+`.trimStart();
+
+      app.get('/@vite/client', (_req, res) => {
+        res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-store');
+        res.send(noHmrViteClientModule);
+      });
+    }
+
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: disableHmr ? false : true,
+        ws: disableHmr ? false : { server: httpServer },
+        watch: disableHmr ? null : undefined,
+      },
       appType: 'spa',
     });
+    viteServer = vite;
     app.use(vite.middlewares);
   } else {
     const distPath = path.resolve(process.cwd(), 'dist');
-    app.use(express.static(distPath));
+    const indexHtmlPath = path.join(distPath, 'index.html');
+    if (!fs.existsSync(indexHtmlPath)) {
+      throw new Error(`Production build missing at ${indexHtmlPath}. Run "npm run build" before starting in production mode.`);
+    }
+    app.use(express.static(distPath, { index: false }));
     app.get('*', (_req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
+      res.sendFile(indexHtmlPath);
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`HomeGrid server running on http://localhost:${PORT}`);
+  await new Promise<void>((resolve, reject) => {
+    const onError = (err: NodeJS.ErrnoException) => {
+      httpServer.off('listening', onListening);
+      reject(err);
+    };
+    const onListening = () => {
+      httpServer.off('error', onError);
+      resolve();
+    };
+    httpServer.once('error', onError);
+    httpServer.once('listening', onListening);
+    httpServer.listen(PORT, HOST);
   });
+
+  console.log(
+    `HomeGrid server running on http://${HOST}:${PORT} (mode=${IS_PRODUCTION ? 'production' : disableHmr ? 'preview-no-hmr' : 'development'})`
+  );
+
+  let shuttingDown = false;
+  const shutdown = (signal: string) => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    console.log(`Received ${signal}. Shutting down HomeGrid server gracefully...`);
+    Promise.resolve(viteServer ? viteServer.close() : undefined)
+      .catch(() => {})
+      .finally(() => {
+        httpServer.close(() => {
+          process.exit(0);
+        });
+        setTimeout(() => process.exit(0), 3000).unref();
+      });
+  };
+
+  process.once('SIGINT', () => shutdown('SIGINT'));
+  process.once('SIGTERM', () => shutdown('SIGTERM'));
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start HomeGrid server:', err);
+  console.error('Failed to start HomeGrid server:', err instanceof Error ? err.message : err);
   process.exit(1);
 });

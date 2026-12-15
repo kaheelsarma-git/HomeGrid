@@ -238,7 +238,7 @@ export function ProfessionalsDirectoryPage() {
 }
 
 export function WorkerProfilePage({ workerId }: { workerId?: string }) {
-  const { workers, navigate, setPreselectedWorkerForBooking, setPreselectedServiceForBooking } = useHomeGrid();
+  const { workers, navigate, setPreselectedWorkerForBooking, setPreselectedServiceForBooking, apiFetch } = useHomeGrid();
   const [detail, setDetail] = useState<{
     worker: WorkerProfile;
     reviews: Review[];
@@ -250,13 +250,24 @@ export function WorkerProfilePage({ workerId }: { workerId?: string }) {
   useEffect(() => {
     const id = workerId || fallback?.id;
     if (!id) return;
-    fetch(`/api/workers/${encodeURIComponent(id)}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (data && data.worker) setDetail(data);
+    const controller = new AbortController();
+    apiFetch<{
+      worker?: WorkerProfile;
+      reviews?: Review[];
+      services?: ServiceItem[];
+    }>(`/api/workers/${encodeURIComponent(id)}`, { signal: controller.signal })
+      .then((res) => {
+        if (!controller.signal.aborted && res.ok && res.data?.worker) {
+          setDetail({
+            worker: res.data.worker,
+            reviews: res.data.reviews ?? [],
+            services: res.data.services ?? [],
+          });
+        }
       })
       .catch(() => {});
-  }, [workerId, fallback?.id]);
+    return () => controller.abort();
+  }, [apiFetch, workerId, fallback?.id]);
 
   const w = detail?.worker ?? fallback;
   if (!w) return null;

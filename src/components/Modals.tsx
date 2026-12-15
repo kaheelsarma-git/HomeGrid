@@ -325,6 +325,7 @@ export function HomeGridAssistModal() {
     language,
     navigate,
     setPreselectedServiceForBooking,
+    apiFetch,
   } = useHomeGrid();
 
   const [query, setQuery] = useState('');
@@ -351,6 +352,7 @@ export function HomeGridAssistModal() {
       setError('Please pick a photo smaller than 4 MB.');
       return;
     }
+    setError(null);
     setImageName(file.name);
     const reader = new FileReader();
     reader.onload = () => {
@@ -360,6 +362,12 @@ export function HomeGridAssistModal() {
         setImageBase64(parts[1]);
         setImageMimeType(file.type || 'image/jpeg');
       }
+    };
+    reader.onerror = () => {
+      setImageName(null);
+      setImageBase64(undefined);
+      setImageMimeType(undefined);
+      setError('Could not read the selected photo. Please try a different image.');
     };
     reader.readAsDataURL(file);
   };
@@ -371,21 +379,27 @@ export function HomeGridAssistModal() {
     setLoading(true);
     setError(null);
     setResult(null);
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 40000);
     try {
-      const res = await fetch('/api/ai/assist', {
+      const res = await apiFetch<AiAssistResponse & { error?: string }>('/api/ai/assist', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: text, language, imageBase64, imageMimeType }),
+        signal: controller.signal,
       });
-      const data = (await res.json()) as AiAssistResponse & { error?: string };
-      if (!res.ok) {
-        setError(data.error || 'HomeGrid Assist could not process this request.');
+      if (!res.ok || !res.data || !res.data.preliminaryGuidance) {
+        setError(res.data?.error || 'HomeGrid Assist could not process this request.');
       } else {
-        setResult(data);
+        setResult(res.data);
       }
-    } catch {
-      setError('Network error communicating with HomeGrid Assist.');
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        setError('HomeGrid Assist timed out while analyzing. Please try again or browse the service catalog.');
+      } else {
+        setError('Network error communicating with HomeGrid Assist.');
+      }
     } finally {
+      window.clearTimeout(timer);
       setLoading(false);
     }
   };
@@ -575,33 +589,47 @@ export function DemoScenariosModal() {
 
   const runLiveRbacProbe = async () => {
     setTestingRbac(true);
-    if (!user || user.role !== 'customer') {
-      await loginDemoAccount('customer@homegrid.example');
+    try {
+      if (!user || user.role !== 'customer') {
+        await loginDemoAccount('customer@homegrid.example');
+      }
+      const [adminRes, foreignBookingRes, adminOverviewRes] = await Promise.all([
+        apiFetch('/api/verification/applications'),
+        apiFetch('/api/bookings/HG-DEMO-0020'),
+        apiFetch('/api/admin/overview'),
+      ]);
+      setRbacReport([
+        {
+          endpoint: 'GET /api/verification/applications (Admin/Officer only)',
+          status: adminRes.status,
+          passed: adminRes.status === 403 || adminRes.status === 401,
+          note: adminRes.status === 403 ? 'Blocked cleanly with HTTP 403 Forbidden' : `Returned HTTP ${adminRes.status}`,
+        },
+        {
+          endpoint: 'GET /api/bookings/HG-DEMO-0020 (Foreign customer booking)',
+          status: foreignBookingRes.status,
+          passed: foreignBookingRes.status === 403 || foreignBookingRes.status === 404,
+          note: foreignBookingRes.status === 403 ? 'Cross-customer access blocked (HTTP 403)' : `Returned HTTP ${foreignBookingRes.status}`,
+        },
+        {
+          endpoint: 'GET /api/admin/overview (Staff analytics)',
+          status: adminOverviewRes.status,
+          passed: adminOverviewRes.status === 403 || adminOverviewRes.status === 401,
+          note: adminOverviewRes.status === 403 ? 'Admin dashboard locked for customer role (HTTP 403)' : `Returned HTTP ${adminOverviewRes.status}`,
+        },
+      ]);
+    } catch {
+      setRbacReport([
+        {
+          endpoint: 'RBAC Probe',
+          status: 0,
+          passed: false,
+          note: 'Network error running live RBAC probe.',
+        },
+      ]);
+    } finally {
+      setTestingRbac(false);
     }
-    const adminRes = await apiFetch('/api/verification/applications');
-    const foreignBookingRes = await apiFetch('/api/bookings/HG-DEMO-0020');
-    const adminOverviewRes = await apiFetch('/api/admin/overview');
-    setRbacReport([
-      {
-        endpoint: 'GET /api/verification/applications (Admin/Officer only)',
-        status: adminRes.status,
-        passed: adminRes.status === 403 || adminRes.status === 401,
-        note: adminRes.status === 403 ? 'Blocked cleanly with HTTP 403 Forbidden' : `Returned HTTP ${adminRes.status}`,
-      },
-      {
-        endpoint: 'GET /api/bookings/HG-DEMO-0020 (Foreign customer booking)',
-        status: foreignBookingRes.status,
-        passed: foreignBookingRes.status === 403 || foreignBookingRes.status === 404,
-        note: foreignBookingRes.status === 403 ? 'Cross-customer access blocked (HTTP 403)' : `Returned HTTP ${foreignBookingRes.status}`,
-      },
-      {
-        endpoint: 'GET /api/admin/overview (Staff analytics)',
-        status: adminOverviewRes.status,
-        passed: adminOverviewRes.status === 403 || adminOverviewRes.status === 401,
-        note: adminOverviewRes.status === 403 ? 'Admin dashboard locked for customer role (HTTP 403)' : `Returned HTTP ${adminOverviewRes.status}`,
-      },
-    ]);
-    setTestingRbac(false);
   };
 
   return (
