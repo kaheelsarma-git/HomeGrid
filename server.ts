@@ -14,6 +14,7 @@ import {
   type AuthenticatedRequest,
 } from './server/auth.ts';
 import { runHomeGridAssist } from './server/gemini.ts';
+import { runHomeGridAssist as runOfflineHomeGridAssist } from './src/data/localAssist.ts';
 import { store } from './server/store.ts';
 import type { Booking, BookingStatus, PaymentMethod, ServiceItem, UserRole, VerificationStatus } from './src/types/homegrid.ts';
 
@@ -696,11 +697,14 @@ async function startServer(): Promise<void> {
 
   app.post('/api/bookings/:refOrId/transition', requireAuth, (req: AuthenticatedRequest, res) => {
     const user = req.user!;
-    const { nextStatus, note, evidenceLabel, reassignWorkerId } = req.body as {
+    const { nextStatus, note, evidenceLabel, reassignWorkerId, scheduledDate, scheduledSlot, decline } = req.body as {
       nextStatus?: BookingStatus;
       note?: string;
       evidenceLabel?: string;
       reassignWorkerId?: string;
+      scheduledDate?: string;
+      scheduledSlot?: string;
+      decline?: boolean;
     };
     const booking = store.db.bookings.find(
       (b) => b.id === req.params.refOrId || b.reference === req.params.refOrId
@@ -741,6 +745,45 @@ async function startServer(): Promise<void> {
       return;
     }
 
+    if (decline && isWorker && booking.status === 'awaiting_worker_acceptance') {
+      const prevWorkerId = booking.workerId;
+      const backupWorker = store.db.workers.find(
+        (w) =>
+          w.id !== prevWorkerId &&
+          w.verificationStatus === 'approved' &&
+          w.accountStatus === 'active' &&
+          w.primaryCategoryId === booking.categoryId
+      );
+      const nowIso = new Date().toISOString();
+      if (backupWorker) {
+        booking.workerId = backupWorker.id;
+        booking.workerName = backupWorker.publicName;
+        booking.status = 'awaiting_worker_acceptance';
+        booking.timeline.push({
+          status: 'awaiting_worker_acceptance',
+          label: `Declined by ${user.name} · Auto-reassigned to ${backupWorker.publicName}`,
+          timestamp: nowIso,
+          actor: user.name,
+          note: note || 'Technician unavailable for slot',
+        });
+      } else {
+        booking.workerId = null;
+        booking.workerName = null;
+        booking.status = 'pending';
+        booking.timeline.push({
+          status: 'pending',
+          label: `Declined by ${user.name} · Awaiting Dispatch`,
+          timestamp: nowIso,
+          actor: user.name,
+          note: note || 'Technician unavailable for slot',
+        });
+      }
+      booking.updatedAt = nowIso;
+      store.save();
+      res.json({ booking: sanitizeBookingForUser(booking, req) });
+      return;
+    }
+
     if (!nextStatus) {
       res.status(400).json({ error: 'nextStatus is required.' });
       return;
@@ -763,6 +806,10 @@ async function startServer(): Promise<void> {
     }
 
     booking.status = nextStatus;
+    if (nextStatus === 'rescheduled') {
+      if (scheduledDate) booking.scheduledDate = scheduledDate;
+      if (scheduledSlot) booking.scheduledSlot = scheduledSlot;
+    }
     if (nextStatus === 'arrival_verification_pending' || nextStatus === 'worker_arrived') {
       booking.hasArrivalOtpPending = true;
       booking.beforePhotoLabel = evidenceLabel || booking.beforePhotoLabel || 'Pre-work arrival inspection photo logged';
@@ -775,7 +822,10 @@ async function startServer(): Promise<void> {
     booking.updatedAt = new Date().toISOString();
     booking.timeline.push({
       status: nextStatus,
-      label: nextStatus.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+      label:
+        nextStatus === 'rescheduled' && (scheduledDate || scheduledSlot)
+          ? `Rescheduled to ${booking.scheduledDate} (${booking.scheduledSlot})`
+          : nextStatus.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
       timestamp: booking.updatedAt,
       actor: user.name,
       note,
@@ -1016,7 +1066,7 @@ async function startServer(): Promise<void> {
     const { bookingRef, method, outcome, idempotencyKey } = req.body as {
       bookingRef?: string;
       method?: PaymentMethod;
-      outcome?: 'success' | 'failure' | 'timeout' | 'refund';
+      outcome?: 'success' | 'failure' | 'timeout' | 'cancelled' | 'refund';
       idempotencyKey?: string;
     };
     const booking = store.db.bookings.find((b) => b.id === bookingRef || b.reference === bookingRef);
@@ -1307,6 +1357,39 @@ async function startServer(): Promise<void> {
     res.json({ worker, jobs, transactions: txns, reviews, warranties, verification, notifications });
   });
 
+  app.post('/api/customer/addresses', requireAuth, (req: AuthenticatedRequest, res) => {
+    const user = req.user!;
+    const cid = user.linkedCustomerId ?? user.id;
+    const customer = store.db.customers.find((c) => c.id === cid);
+    if (!customer) {
+      res.status(404).json({ error: 'Customer profile not found.' });
+      return;
+    }
+    const { label, city, locality, streetDetails, landmark } = req.body as {
+      label?: string;
+      city?: string;
+      locality?: string;
+      streetDetails?: string;
+      landmark?: string;
+    };
+    if (!streetDetails || !streetDetails.trim()) {
+      res.status(400).json({ error: 'Street details are required.' });
+      return;
+    }
+    const addr = {
+      id: `ADDR-${Date.now()}`,
+      label: String(label || 'Home').trim(),
+      city: String(city || 'Multan').trim(),
+      locality: String(locality || 'DHA Multan').trim(),
+      streetDetails: streetDetails.trim(),
+      landmark: String(landmark || locality || 'Main Road').trim(),
+      isDefault: customer.addresses.length === 0,
+    };
+    customer.addresses.unshift(addr);
+    store.save();
+    res.status(201).json({ addresses: customer.addresses, address: addr });
+  });
+
   app.post('/api/worker/availability', requireAuth, requireRole('worker', 'admin'), (req: AuthenticatedRequest, res) => {
     const wid = req.user!.linkedWorkerId ?? 'WRK-001';
     const worker = store.db.workers.find((w) => w.id === wid);
@@ -1318,6 +1401,60 @@ async function startServer(): Promise<void> {
     worker.availableToday = Boolean(availableToday);
     store.save();
     res.json({ worker });
+  });
+
+  app.post('/api/worker/profile', requireAuth, requireRole('worker', 'admin'), (req: AuthenticatedRequest, res) => {
+    const wid = req.user!.linkedWorkerId ?? 'WRK-001';
+    const worker = store.db.workers.find((w) => w.id === wid);
+    if (!worker) {
+      res.status(404).json({ error: 'Worker not found.' });
+      return;
+    }
+    const { bio, weeklySchedule, coverageZones } = req.body as {
+      bio?: string;
+      weeklySchedule?: string[];
+      coverageZones?: string[];
+    };
+    if (typeof bio === 'string' && bio.trim()) worker.bio = bio.trim();
+    if (Array.isArray(weeklySchedule) && weeklySchedule.length > 0) worker.weeklySchedule = weeklySchedule;
+    if (Array.isArray(coverageZones) && coverageZones.length > 0) worker.coverageZones = coverageZones;
+    store.appendAudit(req.user!.name, req.user!.role, 'WORKER_PROFILE_UPDATED', 'worker', worker.id, 'Updated technician bio / weekly availability');
+    store.save();
+    res.json({ worker });
+  });
+
+  app.post('/api/worker/withdraw', requireAuth, requireRole('worker', 'admin'), (req: AuthenticatedRequest, res) => {
+    const wid = req.user!.linkedWorkerId ?? 'WRK-001';
+    const worker = store.db.workers.find((w) => w.id === wid);
+    if (!worker) {
+      res.status(404).json({ error: 'Worker not found.' });
+      return;
+    }
+    const { channel, accountHint } = req.body as { channel?: string; accountHint?: string };
+    const pendingTxns = store.db.payments.filter((p) => p.workerId === wid && p.settlementStatus === 'pending');
+    const amountPkr = pendingTxns.reduce((s, p) => s + p.workerEarningsPkr, 0);
+    if (amountPkr <= 0) {
+      res.status(400).json({ error: 'No pending earnings available for simulated payout withdrawal.' });
+      return;
+    }
+    pendingTxns.forEach((tx) => {
+      tx.settlementStatus = 'settled';
+    });
+    store.appendAudit(
+      req.user!.name,
+      req.user!.role,
+      'WORKER_SIMULATED_WITHDRAWAL',
+      'worker',
+      wid,
+      `Settled PKR ${amountPkr.toLocaleString()} via ${channel || 'JazzCash'} (${accountHint || 'Demo Account'})`
+    );
+    store.save();
+    res.json({
+      ok: true,
+      withdrawnPkr: amountPkr,
+      settledCount: pendingTxns.length,
+      message: `Simulated payout of PKR ${amountPkr.toLocaleString()} queued via ${channel || 'JazzCash'} (Demo Sandbox).`,
+    });
   });
 
   // ================= RESTRICTED VERIFICATION, ADMIN, SUPPORT & FINANCE =================
@@ -1439,9 +1576,48 @@ async function startServer(): Promise<void> {
         payments: db.payments.slice(0, 120),
         auditLogs: db.auditLogs.slice(0, 60),
         promotions: db.promotions,
+        customers: db.customers.slice(0, 50),
+        bookings: db.bookings.slice(0, 60),
       });
     }
   );
+
+  app.post('/api/admin/disputes/:id/resolve', requireAuth, requireRole('admin', 'support_agent', 'finance_manager'), (req: AuthenticatedRequest, res) => {
+    const dispute = store.db.disputes.find((d) => d.id === req.params.id || d.disputeRef === req.params.id);
+    if (!dispute) {
+      res.status(404).json({ error: 'Dispute not found.' });
+      return;
+    }
+    const { outcome, resolutionNote } = req.body as { outcome?: 'refund' | 'close'; resolutionNote?: string };
+    const booking = store.db.bookings.find((b) => b.id === dispute.bookingId || b.reference === dispute.bookingReference);
+    if (outcome === 'refund' && booking) {
+      store.recordBookingPayment(booking, booking.paymentMethod, 'refund', `DISPUTE-REFUND-${dispute.id}-${Date.now()}`);
+      dispute.status = 'resolved_refund';
+    } else {
+      dispute.status = 'resolved_closed';
+      if (booking && booking.status === 'disputed') {
+        booking.status = 'completed';
+      }
+    }
+    dispute.resolutionSummary = resolutionNote || (outcome === 'refund' ? 'Simulated refund issued by HomeGrid Support.' : 'Dispute reviewed and closed cleanly.');
+    store.appendAudit(req.user!.name, req.user!.role, 'DISPUTE_RESOLVED', 'dispute', dispute.disputeRef, dispute.resolutionSummary);
+    store.save();
+    res.json({ dispute });
+  });
+
+  app.post('/api/admin/categories', requireAuth, requireRole('admin'), (req: AuthenticatedRequest, res) => {
+    const { id, featured, defaultWarrantyDays } = req.body as { id?: string; featured?: boolean; defaultWarrantyDays?: number };
+    const cat = store.db.categories.find((c) => c.id === id);
+    if (!cat) {
+      res.status(404).json({ error: 'Category not found.' });
+      return;
+    }
+    if (typeof featured === 'boolean') cat.featured = featured;
+    if (typeof defaultWarrantyDays === 'number' && defaultWarrantyDays >= 0) cat.defaultWarrantyDays = defaultWarrantyDays;
+    store.appendAudit(req.user!.name, req.user!.role, 'CATEGORY_UPDATED', 'category', cat.id, `Updated ${cat.name}`);
+    store.save();
+    res.json({ category: cat });
+  });
 
   app.post('/api/admin/services', requireAuth, requireRole('admin'), (req: AuthenticatedRequest, res) => {
     const { id, name, laborPricePkr, active, warrantyDays } = req.body as Partial<ServiceItem>;
@@ -1578,7 +1754,21 @@ async function startServer(): Promise<void> {
       res.status(400).json({ error: 'Please describe your household issue.' });
       return;
     }
+    const hasGeminiKey = Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY');
     try {
+      if (!hasGeminiKey) {
+        const offline = await runOfflineHomeGridAssist({
+          query: query.trim(),
+          language,
+          imageBase64,
+          imageMimeType,
+          categories: store.db.categories,
+          services: store.db.services,
+          workers: store.db.workers,
+        });
+        res.json(offline);
+        return;
+      }
       const result = await runHomeGridAssist({
         query: query.trim(),
         language,
@@ -1589,8 +1779,16 @@ async function startServer(): Promise<void> {
       });
       res.json(result);
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Unable to reach HomeGrid Assist right now.';
-      res.status(503).json({ error: message });
+      const offline = await runOfflineHomeGridAssist({
+        query: query.trim(),
+        language,
+        imageBase64,
+        imageMimeType,
+        categories: store.db.categories,
+        services: store.db.services,
+        workers: store.db.workers,
+      });
+      res.json(offline);
     }
   });
 
