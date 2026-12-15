@@ -1,0 +1,1262 @@
+# HomeGrid — Comprehensive Demo Data, Functional Testing and Exhibition Readiness
+
+Act as a senior full-stack developer, database engineer, quality assurance specialist, and product demonstration strategist.
+
+Populate the existing HomeGrid application with comprehensive, realistic, interconnected Pakistani marketplace demonstration data.
+
+The objective is to make HomeGrid look and behave like a fully operational commercial home-services marketplace during demonstrations, exhibitions, investor presentations, and functional testing.
+
+Preserve the existing HomeGrid logo, color theme, typography, visual identity, layout, responsive design, and working functionality.
+
+Do not redesign the website unnecessarily. Focus on completing its content, data, functionality, interactions, and operational workflows.
+
+## 1. Global Demo Data Requirements
+
+Populate every customer-facing page, service category, worker profile, booking workflow, dashboard, administrative panel, notification center, payment section, and analytics screen.
+
+Do not leave empty sections, incomplete descriptions, placeholder text, broken images, non-functional buttons, or unfinished pages.
+
+Generate at least:
+
+- 20 service categories.
+- 150 individual bookable services.
+- 100 fictional professional profiles.
+- 250 fictional customer accounts.
+- 500 historical and active bookings.
+- 350 customer reviews.
+- 450 payment transaction records.
+- 400 digital invoices.
+- 60 customer support tickets.
+- 40 warranty claims.
+- 30 disputes and refund cases.
+- 50 worker verification applications.
+- 100 professional portfolio entries.
+- 30 promotional campaigns and discount codes.
+- 200 notifications.
+- 12 months of historical business analytics.
+
+All data must be logically interconnected using consistent identifiers, relationships, timestamps, booking references, and financial calculations.
+
+Use realistic Pakistani names, PKR pricing, local service terminology, fictional contact information, and culturally appropriate content.
+
+Clearly label all generated information as demonstration data. Never present fictional professionals, reviews, payments, verification results, or statistics as genuine production records.
+
+## 2. Complete Service Catalog
+
+Create detailed service categories and subcategories covering the following.
+
+### Electrical Services
+
+- Switch and socket replacement.
+- Ceiling fan installation.
+- Ceiling fan repair.
+- Exhaust fan installation.
+- LED light installation.
+- Chandelier installation.
+- Circuit breaker replacement.
+- Main breaker inspection.
+- Electrical fault diagnosis.
+- Distribution board maintenance.
+- Doorbell installation.
+- Electrical wiring inspection.
+- Room rewiring.
+- Earthing inspection.
+- UPS installation.
+- Inverter troubleshooting.
+
+### Plumbing and Sanitary Services
+
+- Water leakage repair.
+- Tap installation.
+- Tap repair.
+- Washbasin installation.
+- Kitchen sink installation.
+- Drain blockage removal.
+- Toilet repair.
+- Toilet installation.
+- Shower installation.
+- Muslim shower replacement.
+- Water pipe replacement.
+- Water pressure diagnosis.
+- Water motor installation.
+- Water pump repair.
+- Bathroom fitting installation.
+- Water tank leakage inspection.
+
+### AC and Refrigeration Services
+
+- Split AC general servicing.
+- AC deep cleaning.
+- AC installation.
+- AC removal.
+- AC relocation.
+- AC gas pressure inspection.
+- AC refrigerant refill.
+- AC cooling diagnosis.
+- AC water leakage repair.
+- AC PCB inspection.
+- AC capacitor replacement.
+- AC compressor diagnosis.
+- Refrigerator cooling inspection.
+- Refrigerator thermostat replacement.
+- Refrigerator gas leakage inspection.
+- Deep freezer maintenance.
+
+### Carpentry and Woodwork
+
+- Door repair.
+- Door lock replacement.
+- Door hinge replacement.
+- Cabinet installation.
+- Cabinet repair.
+- Wardrobe repair.
+- Furniture assembly.
+- Bed repair.
+- Chair repair.
+- Wooden shelf installation.
+- Kitchen cabinet maintenance.
+- Drawer repair.
+- Curtain rod installation.
+- Wooden furniture polishing.
+- Custom furniture quotation.
+
+### Home and Office Cleaning
+
+- Single-room cleaning.
+- Apartment cleaning.
+- Full-house cleaning.
+- Bathroom deep cleaning.
+- Kitchen deep cleaning.
+- Sofa cleaning.
+- Carpet cleaning.
+- Mattress cleaning.
+- Window cleaning.
+- Office cleaning.
+- Move-in cleaning.
+- Move-out cleaning.
+- Post-construction cleaning.
+- Water tank cleaning.
+- Ramadan and Eid cleaning packages.
+
+### Solar Services
+
+- Solar panel cleaning.
+- Solar panel inspection.
+- Solar inverter troubleshooting.
+- Solar wiring inspection.
+- Solar system performance assessment.
+- Battery inspection.
+- Solar installation quotation.
+- Scheduled solar maintenance.
+
+### Appliance Repair
+
+- Washing machine diagnosis.
+- Washing machine drainage repair.
+- Microwave inspection.
+- Electric oven inspection.
+- Dishwasher diagnosis.
+- Water dispenser repair.
+- Electric iron repair.
+- Kitchen exhaust repair.
+- Electric kettle inspection.
+
+### Painting and Wall Maintenance
+
+- Single-wall painting.
+- Single-room painting.
+- Full-house painting quotation.
+- Wall crack repair.
+- Wall putty application.
+- Ceiling painting.
+- Door painting.
+- Exterior painting quotation.
+- Damp wall inspection.
+- Wallpaper installation.
+
+### Additional Service Categories
+
+Create at least five detailed bookable services within each of the following categories:
+
+- CCTV and security systems.
+- Pest control.
+- Gardening and landscaping.
+- Roof waterproofing.
+- Geyser and water heater services.
+- Internet and networking.
+- UPS and battery maintenance.
+- General handyman services.
+- Home renovation.
+- Commercial property maintenance.
+- Water filtration services.
+- Smart home installation.
+
+## 3. Complete Information for Every Individual Service
+
+Every service must have its own functional detail page and unique database record.
+
+Include:
+
+- Unique service ID.
+- Service name.
+- Urdu service name.
+- Roman Urdu search keywords.
+- Category and subcategory.
+- Professional service photograph.
+- Service icon.
+- Short description.
+- Detailed service explanation.
+- Fixed price or inspection-based pricing.
+- Estimated duration.
+- Number of professionals required.
+- Included labor.
+- Included materials, if any.
+- Excluded materials.
+- Inspection requirements.
+- Additional charges policy.
+- Required tools and equipment.
+- Customer preparation instructions.
+- Safety considerations.
+- Service limitations.
+- Warranty duration and coverage.
+- Cancellation policy.
+- Available booking slots.
+- Eligible professional profiles.
+- Demonstration customer rating.
+- Verified-booking demonstration reviews.
+- Frequently asked questions.
+- Related services.
+- Add-to-booking button.
+- Quantity selector where applicable.
+
+Do not repeat identical generic descriptions across services.
+
+Each service description, scope, duration, inclusions, exclusions, and pricing model must be individually appropriate.
+
+## 4. Realistic Demonstration Pricing
+
+Use the following illustrative prices as initial seed values.
+
+| Service | Demo price | Estimated duration |
+|---|---:|---|
+| Electrician inspection | PKR 500 | 30 minutes |
+| Switch replacement labor | PKR 350 | 20 minutes |
+| Ceiling fan installation | PKR 700 | 45 minutes |
+| Main breaker inspection | PKR 1,200 | 45 minutes |
+| Plumbing inspection | PKR 500 | 30 minutes |
+| Tap replacement labor | PKR 600 | 30 minutes |
+| Drain blockage removal | PKR 1,200 | 60 minutes |
+| Water motor inspection | PKR 800 | 45 minutes |
+| Split AC general service | PKR 1,500 | 60 minutes |
+| AC deep cleaning | PKR 2,500 | 90 minutes |
+| AC refrigerant refill package | PKR 3,500 | 90 minutes |
+| AC installation labor | PKR 3,000 | 120 minutes |
+| Refrigerator inspection | PKR 800 | 45 minutes |
+| Door repair | PKR 1,200 | 60 minutes |
+| Furniture assembly | PKR 1,500 | 90 minutes |
+| Cabinet repair | PKR 1,800 | 90 minutes |
+| Bathroom deep cleaning | PKR 1,500 | 90 minutes |
+| Sofa cleaning | PKR 2,500 | 120 minutes |
+| Apartment deep cleaning | PKR 5,500 | 240 minutes |
+| Solar panel cleaning | PKR 1,000 | 60 minutes |
+| Solar system inspection | PKR 1,500 | 60 minutes |
+| Washing machine inspection | PKR 700 | 45 minutes |
+| CCTV camera installation labor | PKR 1,200 | 60 minutes |
+| Geyser inspection | PKR 800 | 45 minutes |
+| Water tank cleaning | PKR 2,000 | 120 minutes |
+| Pest control treatment | PKR 3,500 | 120 minutes |
+
+These prices are demonstration values, not verified current market rates.
+
+Generate additional logical pricing for all remaining services.
+
+Clearly distinguish labor charges, material costs, inspection fees, and total prices.
+
+For complex services, use an inspection-based quotation instead of misleading fixed-price guarantees.
+
+## 5. Detailed Example Service Page
+
+Use the following level of detail as the minimum standard for every service.
+
+### Split AC General Service
+
+**Service ID:** HG-AC-001
+
+**Category:** AC and Refrigeration
+
+**Demo price:** PKR 1,500
+
+**Estimated duration:** 45–60 minutes
+
+**Service description:**
+
+Routine maintenance of a residential split air conditioner to remove accumulated dust, improve airflow, and assess general operating performance.
+
+**Included:**
+
+- Indoor unit filter cleaning.
+- Accessible indoor unit cleaning.
+- Accessible outdoor unit cleaning.
+- Drainage inspection.
+- Basic cooling performance assessment.
+- General visual inspection.
+- Post-service operational testing.
+
+**Not included:**
+
+- Refrigerant refill.
+- Compressor replacement.
+- PCB repairs.
+- Replacement parts.
+- Major electrical repairs.
+- Inaccessible outdoor unit work requiring specialized equipment.
+
+**Customer preparation:**
+
+Provide safe access to the indoor and outdoor units and clear the surrounding work area.
+
+**Demo warranty:**
+
+Seven-day workmanship warranty covering eligible issues directly related to the completed service, subject to stated terms.
+
+**Available appointments:**
+
+- 9:00 AM
+- 11:00 AM
+- 1:00 PM
+- 3:00 PM
+- 5:00 PM
+
+**Frequently asked questions:**
+
+Q: Is gas refill included?
+
+A: No. Refrigerant work requires separate diagnosis and customer-approved pricing.
+
+Q: Can additional charges be added?
+
+A: Only after the customer approves a documented quotation.
+
+Q: When do I pay?
+
+A: According to the selected payment method and booking terms, with cash-on-completion available in demo mode.
+
+Q: What happens if the problem returns?
+
+A: The customer can submit a warranty claim for eligible workmanship issues.
+
+Apply this level of completeness to all services.
+
+## 6. Professional Worker Profiles
+
+Create at least 100 diverse fictional professional profiles.
+
+Use realistic Pakistani names such as:
+
+- Muhammad Usman — AC Technician.
+- Ali Raza — Electrician.
+- Ahmed Hassan — Plumber.
+- Abdul Rehman — Carpenter.
+- Muhammad Bilal — Solar Technician.
+- Hamza Khan — Appliance Technician.
+- Imran Shah — Painter.
+- Asad Mahmood — Handyman.
+- Ayesha Noor — Cleaning Professional.
+- Sana Malik — Cleaning Supervisor.
+- Faisal Ahmed — CCTV Technician.
+- Zain Abbas — UPS Technician.
+
+Each profile must include:
+
+- Unique worker ID.
+- Professional portrait.
+- Full fictional name.
+- Public professional name.
+- Trade and specializations.
+- Years of experience.
+- Detailed professional biography.
+- Skills and certifications.
+- Languages spoken.
+- Public service coverage zones.
+- Shop or operational hub area.
+- Availability calendar.
+- Completed job count.
+- Cancelled job count.
+- Average rating.
+- Review breakdown.
+- On-time arrival percentage.
+- Job acceptance percentage.
+- Repeat customer percentage.
+- Professional portfolio.
+- Before-and-after work photographs.
+- Services offered.
+- Applicable service rates.
+- Verification status.
+- Account status.
+- Joining date.
+- Recent service history.
+
+Use generated or properly licensed demonstration photographs.
+
+Do not associate fictional criminal records, police clearance documents, or identity credentials with real people.
+
+## 7. Worker Verification Demonstration
+
+Create a complete fictional verification pipeline with the following statuses:
+
+- Application submitted.
+- CNIC review pending.
+- Identity verification completed.
+- Police clearance pending.
+- Police clearance reviewed.
+- Address verification pending.
+- Address verification completed.
+- Skills assessment scheduled.
+- Skills assessment passed.
+- Additional information required.
+- Fully approved.
+- Rejected.
+- Suspended.
+- Verification expired.
+
+Populate the admin verification queue with at least 50 applications distributed across these statuses.
+
+Include fictional document previews for:
+
+- CNIC front.
+- CNIC back.
+- Profile photograph.
+- Police character certificate.
+- Proof of residence.
+- Professional training certificate.
+- Skills assessment report.
+- Employment reference.
+
+Every fictional document must prominently display:
+
+**DEMO DOCUMENT — NOT VALID FOR IDENTIFICATION**
+
+Do not generate realistic usable government identity documents, official seals, valid CNIC numbers, or authentic police certificates.
+
+Use masked identifiers such as:
+
+XXXXX-XXXXXXX-X
+
+Allow administrators to review, approve, reject, request additional information, suspend, and reactivate demonstration worker accounts.
+
+Approval must update the worker profile, verification status, and booking eligibility throughout the application.
+
+All verification badges must explicitly indicate demo verification when the application is in demonstration mode.
+
+## 8. Customer Accounts
+
+Create at least 250 fictional customers with varied booking histories.
+
+Each customer record should contain:
+
+- Unique customer ID.
+- Fictional name.
+- Non-deliverable demo email.
+- Masked phone number.
+- Fictional saved addresses.
+- Preferred language.
+- Registration date.
+- Booking history.
+- Favorite professionals.
+- Payment preferences.
+- Saved services.
+- Notification history.
+- Review history.
+- Warranty claims.
+- Support tickets.
+- Loyalty or referral records.
+
+Use fictional residential and commercial address records.
+
+Do not use real private residential addresses or actual personal contact information.
+
+## 9. Demo Account Access
+
+Create an exhibition-friendly demo account selector.
+
+Provide the following fictional accounts:
+
+| Role | Demo email |
+|---|---|
+| Customer | customer@homegrid.example |
+| New Customer | newcustomer@homegrid.example |
+| Professional | worker@homegrid.example |
+| Pending Professional | applicant@homegrid.example |
+| Administrator | admin@homegrid.example |
+| Verification Officer | verification@homegrid.example |
+| Support Agent | support@homegrid.example |
+| Finance Manager | finance@homegrid.example |
+| Business Customer | business@homegrid.example |
+
+Use a clearly documented demo-only password or one-click demo login.
+
+Allow Expo judges to switch between roles easily.
+
+The role-switching feature must be available exclusively in isolated demonstration mode.
+
+Production authentication and backend authorization must never be bypassed.
+
+## 10. Complete Booking Dataset
+
+Create at least 500 bookings with different service categories, workers, customers, dates, prices, and payment methods.
+
+Distribute bookings across:
+
+- Pending.
+- Confirmed.
+- Awaiting worker acceptance.
+- Worker assigned.
+- Worker en route.
+- Worker arrived.
+- Arrival verification pending.
+- Work in progress.
+- Quotation awaiting approval.
+- Completion verification pending.
+- Completed.
+- Cancelled.
+- Rescheduled.
+- Disputed.
+- Refunded.
+- Warranty claim active.
+
+Each booking must contain:
+
+- Booking reference, such as HG-DEMO-0001.
+- Customer ID.
+- Assigned worker ID.
+- Selected services.
+- Service address.
+- Appointment date and time.
+- Estimated duration.
+- Pricing breakdown.
+- Approved additional charges.
+- Discount.
+- Payment method.
+- Payment status.
+- Booking status.
+- Status timeline.
+- Arrival verification status.
+- Completion verification status.
+- Before-and-after work evidence.
+- Customer instructions.
+- Worker notes.
+- Invoice reference.
+- Review eligibility.
+- Warranty eligibility.
+
+Prevent inconsistent data, such as completed bookings without valid completion records or cancelled bookings generating unexplained worker payouts.
+
+## 11. Interactive OTP Demonstration
+
+Implement working arrival and completion OTP flows.
+
+Provide a guided demonstration scenario using:
+
+- Demo Start OTP: 4821.
+- Demo Completion OTP: 7396.
+
+These fixed values must exist only in the isolated demo environment.
+
+The production implementation must use securely generated, expiring, rate-limited, single-use OTPs.
+
+Demonstrate:
+
+1. Customer creates a booking.
+2. Professional receives the booking request.
+3. Professional accepts the request.
+4. Booking status changes to confirmed.
+5. Professional marks themselves en route.
+6. Professional marks arrival.
+7. Customer views the Start OTP.
+8. Professional enters the Start OTP.
+9. Work begins.
+10. Professional uploads completion evidence.
+11. Customer reviews completed work and charges.
+12. Customer views the Completion OTP.
+13. Professional enters the Completion OTP.
+14. Booking is completed.
+15. Demo payment is recorded.
+16. Invoice is generated.
+17. Warranty becomes active where applicable.
+18. Customer submits a review.
+
+The worker dashboard must not reveal customer OTPs directly.
+
+Include incorrect OTP, expired OTP, repeated attempts, and invalid state-transition test scenarios.
+
+## 12. Payment and Transaction Data
+
+Generate realistic demonstration transactions for:
+
+- Cash on completion.
+- JazzCash.
+- Easypaisa.
+- Raast.
+- Bank transfer.
+- Debit or credit card.
+
+Include payment statuses:
+
+- Pending.
+- Authorized.
+- Paid.
+- Failed.
+- Cancelled.
+- Partially refunded.
+- Fully refunded.
+- Settlement pending.
+- Settled.
+
+Every transaction must contain:
+
+- Transaction ID.
+- Booking reference.
+- Payment method.
+- Gross service amount.
+- Material costs.
+- Discount.
+- Applicable fees.
+- Platform commission.
+- Worker earnings.
+- Refund amount.
+- Final transaction amount.
+- Transaction timestamp.
+- Payment status.
+- Settlement status.
+
+Use a configurable demonstration commission rate, initially 15%.
+
+For example:
+
+Service labor: PKR 1,500
+
+Platform commission: PKR 225
+
+Worker labor earnings: PKR 1,275
+
+Calculate commissions according to the configured commission base. Do not automatically charge commission on material reimbursements unless the business rules explicitly require it.
+
+Use a sandbox payment simulator with selectable success, failure, timeout, and refund outcomes.
+
+Never initiate real financial transactions during demonstrations.
+
+## 13. Digital Invoice Generation
+
+Generate professional HomeGrid-branded demonstration invoices.
+
+Each invoice must contain:
+
+- HomeGrid logo.
+- Invoice number.
+- Booking reference.
+- Customer details.
+- Professional details.
+- Service date.
+- Itemized service descriptions.
+- Quantity.
+- Unit price.
+- Labor charges.
+- Material charges.
+- Applicable fees and taxes.
+- Discounts.
+- Total payable amount.
+- Amount paid.
+- Outstanding balance.
+- Payment method.
+- Payment status.
+- Warranty terms.
+- Support information.
+
+Provide functional invoice viewing, printing, and PDF export where supported.
+
+All invoices must display a visible DEMO watermark.
+
+## 14. Reviews and Reputation Data
+
+Create at least 350 fictional reviews linked to eligible completed bookings.
+
+Include ratings from one to five stars, with realistic variation.
+
+Example positive review:
+
+“The technician arrived within the scheduled time, explained the charges before starting, and completed the AC service professionally.”
+
+Example moderate review:
+
+“The repair was satisfactory, but the technician arrived later than expected. Customer support helped update the appointment.”
+
+Example negative review:
+
+“The original problem returned after two days. I submitted a warranty claim and requested another inspection.”
+
+Include:
+
+- Overall rating.
+- Workmanship rating.
+- Punctuality rating.
+- Communication rating.
+- Professionalism rating.
+- Pricing transparency rating.
+- Written review.
+- Review date.
+- Booking reference.
+- Worker response.
+- Review moderation status.
+
+Calculate worker ratings from their actual linked demonstration reviews rather than unrelated hardcoded values.
+
+Clearly label fictional reviews as sample reviews.
+
+## 15. Warranty Claim Data
+
+Create at least 40 realistic warranty cases.
+
+Include scenarios such as:
+
+- AC water leakage returning after servicing.
+- Plumbing leakage returning after repair.
+- Loose electrical fitting.
+- Cabinet hinge becoming loose.
+- Incomplete cleaning.
+- Solar maintenance follow-up.
+- Appliance issue requiring further diagnosis.
+
+Warranty claim statuses:
+
+- Submitted.
+- Under review.
+- Inspection scheduled.
+- Approved.
+- Rework assigned.
+- Rework completed.
+- Refund approved.
+- Rejected with explanation.
+- Closed.
+
+Each claim must include:
+
+- Claim ID.
+- Original booking reference.
+- Customer details.
+- Assigned professional.
+- Warranty eligibility.
+- Warranty expiry date.
+- Complaint description.
+- Evidence.
+- Resolution history.
+- Final decision.
+
+Allow administrators to process claims and automatically update customer and worker dashboards.
+
+## 16. Customer Support and Disputes
+
+Generate at least 60 support tickets and 30 disputes.
+
+Include realistic cases involving:
+
+- Late professional arrival.
+- Worker no-show.
+- Incorrect service selection.
+- Appointment rescheduling.
+- Unauthorized additional charges.
+- Payment failure.
+- Poor workmanship.
+- Incomplete service.
+- Refund request.
+- Worker identity mismatch.
+- Safety complaint.
+- Warranty inquiry.
+- Account access problem.
+- Invoice correction.
+- Professional misconduct.
+
+Each ticket must include a reference number, priority, assigned agent, customer messages, agent replies, timestamps, resolution deadline, and current status.
+
+Create functional support conversations and escalation controls.
+
+Demonstrate high-priority safety complaint handling without contacting real emergency services.
+
+## 17. Worker Dashboard Data
+
+Populate each demonstration worker dashboard with:
+
+- Incoming job requests.
+- Today's appointments.
+- Upcoming bookings.
+- Completed jobs.
+- Cancelled jobs.
+- Weekly schedule.
+- Daily earnings.
+- Weekly earnings.
+- Monthly earnings.
+- Commission deductions.
+- Pending settlements.
+- Completed settlements.
+- Customer reviews.
+- Performance indicators.
+- Verification progress.
+- Warranty rework assignments.
+- Support messages.
+- Training recommendations.
+- Availability settings.
+
+Make all dashboard controls functional.
+
+Accepting or rejecting a job must update the relevant customer booking and administrative records.
+
+## 18. Administrative Dashboard Data
+
+Create a professional administrative dashboard containing:
+
+- Total customers.
+- Active professionals.
+- Pending worker applications.
+- Verified professionals.
+- Suspended professionals.
+- Total bookings.
+- Active bookings.
+- Completed bookings.
+- Cancelled bookings.
+- Gross marketplace transaction value.
+- Platform revenue.
+- Worker payouts.
+- Pending settlements.
+- Refund amounts.
+- Customer satisfaction.
+- Average booking value.
+- Average completion time.
+- Complaint resolution rate.
+- Warranty claim rate.
+- Service category performance.
+
+Generate charts for:
+
+- Daily and monthly bookings.
+- Revenue trends.
+- Customer growth.
+- Professional registrations.
+- Service category popularity.
+- Payment method distribution.
+- Booking completion rates.
+- Complaint trends.
+- Refund trends.
+- Worker performance.
+- Repeat customer rates.
+
+Every dashboard metric must be calculated from the underlying demonstration dataset.
+
+Implement working date filters, search, sorting, pagination, status filters, and exports.
+
+Do not use random numbers that change every time the dashboard reloads.
+
+## 19. Promotions and Marketing
+
+Generate realistic sample promotional campaigns.
+
+Examples:
+
+| Promo code | Demo offer |
+|---|---|
+| HOMEGRID10 | 10% off first eligible booking |
+| FIRSTFIX | PKR 200 off first eligible repair |
+| SUMMERAC | 15% off selected AC services |
+| SOLARCARE | 10% off solar maintenance |
+| EIDCLEAN | 15% off eligible cleaning packages |
+| HOMECARE | PKR 300 off eligible maintenance packages |
+| WELCOME100 | PKR 100 off first eligible booking |
+| FAMILYFIX | 10% off selected multi-service bookings |
+
+Each promotion must include:
+
+- Start date.
+- Expiry date.
+- Eligibility requirements.
+- Maximum discount.
+- Minimum booking value.
+- Usage limit.
+- Applicable services.
+- Active or expired status.
+
+Implement actual discount calculations and validation.
+
+Include valid, expired, ineligible, and already-used promotional code test cases.
+
+## 20. Notification Center
+
+Populate the notification center with realistic messages.
+
+Examples:
+
+- Your HomeGrid booking has been confirmed.
+- A professional has accepted your service request.
+- Your technician is on the way.
+- Your arrival verification code is ready.
+- Your additional quotation requires approval.
+- Your service has been completed.
+- Your demonstration invoice is available.
+- Your workmanship warranty is active.
+- Your complaint has been assigned to a support agent.
+- Your refund has been processed in demo mode.
+- Your verification documents have been reviewed.
+- Your professional settlement is complete.
+
+Include read and unread notifications, timestamps, categories, and links to the associated booking or record.
+
+Implement mark-as-read, mark-all-as-read, notification filtering, and relevant notification navigation.
+
+## 21. Complete Customer Communication
+
+Generate sample customer-worker and customer-support conversations.
+
+Include:
+
+- Appointment confirmation.
+- Arrival coordination.
+- Service scope clarification.
+- Material replacement approval.
+- Quotation acceptance.
+- Completion confirmation.
+- Warranty follow-up.
+- Complaint resolution.
+
+Messages should use realistic English, Urdu, and Roman Urdu.
+
+Example:
+
+Customer: Assalam-o-Alaikum, technician kitne bajay pohanchain gay?
+
+Professional: Wa-Alaikum-Assalam. Main scheduled appointment ke mutabiq pohanch jaunga.
+
+Customer: Additional charges hon to kaam shuru karne se pehle bata dijiyega.
+
+Professional: Ji bilkul. Koi bhi additional kaam aapki approval ke baghair nahi hoga.
+
+All messaging must remain within the demonstration environment.
+
+Do not send actual SMS, emails, or WhatsApp messages.
+
+## 22. Business Customer Demonstration
+
+Create sample commercial customers representing fictional:
+
+- Offices.
+- Restaurants.
+- Schools.
+- Retail stores.
+- Housing societies.
+- Apartment buildings.
+- Property management companies.
+
+Include:
+
+- Commercial service bookings.
+- Multiple property locations.
+- Scheduled maintenance.
+- Recurring service contracts.
+- Monthly invoices.
+- Assigned maintenance professionals.
+- Maintenance history.
+- Contract renewal dates.
+- Commercial support requests.
+
+Allow administrators to demonstrate business maintenance packages and recurring bookings.
+
+## 23. Homepage Content Completion
+
+Populate the homepage with:
+
+- Complete branded hero section.
+- Functional service search.
+- Service category navigation.
+- Popular service cards.
+- Transparent demonstration prices.
+- Featured demonstration professionals.
+- HomeGrid Protect section.
+- How HomeGrid works.
+- Customer protection information.
+- Seasonal promotional campaigns.
+- Sample customer reviews.
+- Business maintenance services.
+- Professional registration section.
+- Frequently asked questions.
+- Customer support section.
+- Complete footer.
+- Terms and conditions.
+- Privacy policy.
+- Refund policy.
+- Cancellation policy.
+- Warranty policy.
+
+Use nationwide Pakistani branding.
+
+Do not unnecessarily restrict the homepage to a particular city.
+
+Location-specific availability should be configurable through the service coverage selector.
+
+All legal and protection policies must be clearly marked as prototype drafts requiring operational and legal approval.
+
+## 24. Functional Search and Filters
+
+Implement real search functionality across the demonstration dataset.
+
+Search must support:
+
+- Service names.
+- Service categories.
+- Professional names.
+- Booking references.
+- Customer names in authorized dashboards.
+- Support ticket references.
+- Urdu keywords.
+- Roman Urdu keywords.
+- Common spelling variations.
+
+Example searches:
+
+- AC repair.
+- Bijli ka kaam.
+- Pani ki motor.
+- Plumber.
+- Geyser repair.
+- Sofa safai.
+- Darwaza repair.
+- Solar cleaning.
+- Electrician.
+- Mistri.
+
+Implement filters for price, service category, availability, ratings, verification status, and estimated duration.
+
+Search results must be generated from actual stored demonstration records.
+
+## 25. Complete End-to-End Demonstration Scenarios
+
+Create a dedicated Demo Scenarios panel for Expo judges.
+
+### Scenario A — Successful Service Booking
+
+Demonstrate browsing, service selection, checkout, professional assignment, arrival OTP, service completion, completion OTP, simulated payment, invoice, and review.
+
+### Scenario B — Worker Verification
+
+Demonstrate professional registration, fictional document upload, admin review, skills assessment, approval, and booking eligibility.
+
+### Scenario C — Customer Protection
+
+Demonstrate an unauthorized additional charge attempt, customer rejection, support complaint, investigation, and simulated refund.
+
+### Scenario D — Warranty Claim
+
+Demonstrate a completed booking, eligible workmanship issue, warranty submission, inspection, rework assignment, and successful resolution.
+
+### Scenario E — Payment Failure
+
+Demonstrate a failed sandbox payment, clear error handling, retry, alternative payment method, and successful simulated payment.
+
+### Scenario F — Professional No-Show
+
+Demonstrate a missed appointment, customer complaint, professional reassignment, and updated booking timeline.
+
+### Scenario G — Additional Quotation
+
+Demonstrate inspection, identification of additional work, itemized quotation, customer approval or rejection, and updated final invoice.
+
+### Scenario H — Business Maintenance
+
+Demonstrate commercial customer registration, recurring maintenance booking, professional assignment, and monthly invoice generation.
+
+### Scenario I — Security and Access Control
+
+Demonstrate that unauthorized customer accounts cannot access administrator records, private verification documents, other customers' bookings, or restricted worker information.
+
+### Scenario J — Invalid OTP
+
+Demonstrate incorrect OTP entry, expired OTP handling, retry restrictions, and authorized recovery.
+
+Each scenario should have a clearly defined initial state and expected outcome.
+
+Provide one-click scenario initialization without modifying unrelated records.
+
+## 26. Exhibition and Presentation Mode
+
+Create a dedicated HomeGrid Demo Mode for exhibitions and investor demonstrations.
+
+Include:
+
+- Visible Demo Mode indicator.
+- One-click role switching.
+- Preloaded demonstration accounts.
+- Guided demonstration scenarios.
+- Reset demonstration data button.
+- Simulated payment gateway.
+- Simulated identity verification provider.
+- Simulated police clearance review.
+- Simulated notification delivery.
+- Simulated professional arrival tracking.
+- Working booking lifecycle.
+- Sample invoices and reports.
+- Preloaded analytics.
+- Clearly documented demonstration credentials.
+
+Ensure the application can be demonstrated even when optional external APIs are unavailable.
+
+Disable real payment processing, real identity verification, real background checks, real outbound communications, and real customer data access in this environment.
+
+## 27. Database Seeding and Persistence
+
+Create a centralized, deterministic seed-data system.
+
+Do not scatter hardcoded demonstration values throughout individual React components.
+
+Use structured data models, reusable seed files, and consistent relationships.
+
+Suggested organization:
+
+- seed/categories
+- seed/services
+- seed/workers
+- seed/customers
+- seed/bookings
+- seed/verifications
+- seed/payments
+- seed/invoices
+- seed/reviews
+- seed/warranties
+- seed/disputes
+- seed/notifications
+- seed/promotions
+- seed/messages
+- seed/businessAccounts
+
+Use the existing backend and database architecture.
+
+If a persistent backend is unavailable, implement a clearly identified local demonstration data adapter with persistence across page refreshes.
+
+Do not describe local storage or simulated data as a production database.
+
+Seed generation must be repeatable and must not create duplicate records on every application restart.
+
+The reset function must require confirmation and restore the original demonstration dataset without affecting production data.
+
+## 28. Functional Testing Requirements
+
+Test all existing and newly populated features.
+
+Verify:
+
+- Every navigation link works.
+- Every service card opens the correct service page.
+- Every service has complete information.
+- Search returns relevant results.
+- Filters update displayed records.
+- Booking forms validate inputs.
+- Booking creation persists correctly.
+- Professional assignment updates all dashboards.
+- Worker acceptance updates customer records.
+- Arrival OTP verification works.
+- Completion OTP verification works.
+- Incorrect OTPs are rejected.
+- Invalid booking transitions are rejected.
+- Additional quotations require customer approval.
+- Promotional discounts calculate correctly.
+- Simulated payments update transaction records.
+- Invoice totals match booking totals.
+- Worker earnings match commission calculations.
+- Refunds update financial records.
+- Reviews require eligible completed bookings.
+- Warranty claims update the appropriate records.
+- Support conversations function correctly.
+- Administrative approval updates verification badges.
+- Unauthorized users cannot access restricted data.
+- Dashboard metrics match database records.
+- Notifications link to the correct records.
+- Data persists after page refresh.
+- Demo reset restores the initial dataset.
+- Mobile layouts remain functional.
+- Urdu layouts render correctly.
+- No console errors remain.
+- No broken images remain.
+- No dead buttons remain.
+- No placeholder pages remain.
+
+Run available build, lint, type-checking, unit, integration, and end-to-end tests.
+
+Fix discovered errors rather than suppressing them.
+
+## 29. Professional Content and Visual Quality
+
+Maintain the existing HomeGrid design system.
+
+Use high-quality, culturally appropriate service photographs and professional portraits.
+
+Ensure:
+
+- Consistent image aspect ratios.
+- Appropriate image compression.
+- Clear typography.
+- Readable PKR prices.
+- Professional descriptions.
+- Consistent icons.
+- Accessible contrast.
+- Responsive layouts.
+- Useful loading states.
+- Helpful empty states.
+- Clear success and error messages.
+- Consistent status indicators.
+
+Do not fill the website with Lorem Ipsum, meaningless statistics, repetitive descriptions, or unrelated stock photography.
+
+The website should feel populated, coherent, and commercially credible while remaining transparent about its demonstration status.
+
+## 30. Final Acceptance Criteria
+
+Do not consider the task complete until:
+
+1. Every major page contains meaningful demonstration content.
+2. All 150 or more services contain complete individual information.
+3. Every major dashboard contains interconnected demonstration data.
+4. All customer, worker, administrator, verification, and support workflows function.
+5. The complete booking lifecycle can be demonstrated successfully.
+6. Both OTP workflows function in the isolated demo environment.
+7. Payment, refund, invoice, and settlement simulations work.
+8. Customer complaints and warranty claims can be processed.
+9. Data persists correctly.
+10. Demo scenarios can be reset and repeated.
+11. All demonstration information is clearly identified.
+12. No actual sensitive identity or financial information is used.
+13. No real external transactions are triggered.
+14. Existing HomeGrid branding and visual quality are preserved.
+15. The application builds and runs without unresolved critical errors.
+
+## 31. Final Implementation Report
+
+After implementation, provide a concise report containing:
+
+- Total seeded service categories.
+- Total individual services.
+- Total professional profiles.
+- Total customer accounts.
+- Total bookings.
+- Total reviews.
+- Total transactions.
+- Total invoices.
+- Total verification applications.
+- Total complaints.
+- Total warranty claims.
+- Available demo accounts.
+- Available demo scenarios.
+- Implemented features.
+- Tests executed and their results.
+- Known limitations.
+- External integrations still requiring configuration.
+- Production-readiness requirements.
+
+Do not claim that a feature is implemented or tested unless the corresponding functionality actually exists and has been verified.
+
+Begin implementation immediately. Inspect the existing HomeGrid codebase, preserve working features, populate all incomplete sections, connect the demonstration data to functional workflows, resolve errors, and prepare the application for a complete professional exhibition demonstration.
+
+Do not merely describe what should be implemented. Write and integrate the actual code, seed data, business logic, interfaces, and tests.

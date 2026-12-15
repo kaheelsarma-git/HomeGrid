@@ -1,0 +1,1087 @@
+# MASTER PROMPT — Professional Hyperlocal Service Marketplace for Pakistan
+
+## 1. Role and Primary Objective
+
+Act as a senior product manager, full-stack software engineer, UI/UX designer, cybersecurity specialist, database architect, and marketplace business strategist.
+
+Design and develop a professional, secure, scalable, mobile-first hyperlocal service marketplace connecting customers with verified, skilled blue-collar workers across Pakistan, initially launching in Multan and subsequently expanding into other cities.
+
+The platform should solve the problems of unreliable workers, inconsistent pricing, bargaining, poor workmanship, security concerns, delayed appointments, and lack of accountability in Pakistan's traditional service industry.
+
+Do not merely create a product blueprint, landing page, static prototype, or visual demonstration. Build a functional full-stack web application with interconnected features, persistent data, authentication, operational workflows, and role-based dashboards.
+
+The platform should be suitable for eventual commercial deployment.
+
+## 2. Brand Identity and Market Positioning
+
+Create a distinctive, memorable, culturally appropriate, and professional brand identity.
+
+The platform must communicate:
+
+- Safety and reliability.
+- Verified professionals.
+- Transparent and affordable pricing.
+- Quality workmanship.
+- Professional customer service.
+- Financial accountability.
+- Convenience and accessibility.
+
+Suggested brand message:
+
+**Verified Professionals. Transparent Prices. Trusted Services.**
+
+Avoid making the website look like a generic AI-generated template. Establish a consistent and recognizable visual identity.
+
+## 3. Target Market
+
+Initially launch in Multan, Pakistan, with an architecture that supports expansion into:
+
+- Lahore
+- Islamabad
+- Rawalpindi
+- Karachi
+- Faisalabad
+- Bahawalpur
+- Other urban and semi-urban areas
+
+Target customers should include households, working professionals, elderly citizens, women living independently, tenants, landlords, offices, commercial businesses, and property managers.
+
+## 4. Service Categories
+
+Develop a comprehensive service catalog with dedicated categories and subcategories.
+
+Include:
+
+- Plumbing and sanitary services.
+- Electrical installation and repairs.
+- AC installation, servicing, and repairs.
+- Refrigerator and appliance repairs.
+- Carpentry and furniture repairs.
+- Home and office cleaning.
+- Painting and wall maintenance.
+- Solar panel installation and maintenance.
+- CCTV installation.
+- Pest control.
+- Water tank cleaning.
+- Washing machine repairs.
+- General handyman services.
+- Gardening and landscaping.
+- Emergency repair services.
+
+Each service must have a dedicated page containing its description, scope of work, starting or fixed price, estimated duration, inclusions, exclusions, warranty eligibility, frequently asked questions, and booking options.
+
+Administrators must be able to add, modify, disable, and categorize services without modifying source code.
+
+## 5. User Roles and Access Control
+
+Implement separate authentication, permissions, and dashboards for:
+
+1. Customers.
+2. Service professionals.
+3. Administrators.
+4. Customer support representatives.
+5. Verification officers.
+6. Operations and finance managers.
+
+Enforce role-based access control on the backend. Do not rely solely on hiding frontend elements.
+
+Prevent unauthorized access to sensitive records, financial information, identity documents, administrative functions, and other users' bookings.
+
+## 6. Strict Worker Onboarding and Verification
+
+Create a comprehensive, multi-stage worker verification system.
+
+### Identity Verification
+
+Require:
+
+- Full legal name.
+- Valid Pakistani CNIC.
+- Front and back CNIC images.
+- Recent profile photograph.
+- Selfie and identity-matching verification where supported.
+- Verified mobile phone number.
+- Date of birth and minimum legal working age confirmation.
+- Emergency contact information.
+
+Support NADRA identity verification through authorized and legally approved verification services.
+
+Never fabricate NADRA verification results or claim government affiliation. If authorized integration is unavailable, implement a clearly identified manual verification workflow.
+
+### Police and Background Verification
+
+Require:
+
+- Police character certificate or appropriate background clearance documentation.
+- Document validity and authenticity review.
+- Previous employment history where available.
+- Professional references.
+- Review of relevant safety and conduct concerns through lawful procedures.
+
+Allow workers to appeal rejected verification decisions.
+
+### Physical Address Verification
+
+Collect:
+
+- Permanent residential address.
+- Current residential address.
+- Proof of residence.
+- Service coverage area.
+- Address verification status.
+
+Allow authorized verification officers to conduct physical address checks where necessary.
+
+Never publicly expose a worker's residential address, CNIC number, or private documentation.
+
+### Professional Competency Verification
+
+Include:
+
+- Trade-specific experience.
+- Technical certifications where applicable.
+- Practical skills assessments.
+- Portfolio and previous work photographs.
+- Safety training.
+- Customer communication assessment.
+- Professional conduct training.
+
+### Verification Statuses
+
+Implement:
+
+- Application submitted.
+- Documents pending.
+- Under review.
+- Additional information required.
+- Skills assessment pending.
+- Approved.
+- Rejected.
+- Suspended.
+- Verification expired.
+
+Only approved and appropriately verified workers should receive customer bookings.
+
+Provide verification expiration reminders and periodic re-verification.
+
+## 7. Professional Worker Profiles
+
+Each approved worker should have a public-facing profile displaying:
+
+- Professional photograph.
+- First name and appropriate public identifier.
+- Verified identity badge.
+- Background verification status where appropriate.
+- Skills verification badge.
+- Years of experience.
+- Specializations.
+- Completed jobs.
+- Customer rating.
+- Punctuality record.
+- Service areas.
+- Languages spoken.
+- Availability.
+- Verified customer reviews.
+- Previous work portfolio.
+
+Verification badges must correspond to actual completed checks.
+
+Do not display fabricated ratings, completed job counts, testimonials, or verification claims.
+
+## 8. Transparent and Fixed Pricing System
+
+Develop a pricing system that eliminates unnecessary bargaining and protects customers from unexpected charges.
+
+Support:
+
+- Fixed-price standardized services.
+- Transparent inspection fees for complex repairs.
+- Hourly pricing only where appropriate.
+- Clearly defined service packages.
+- Emergency service surcharges disclosed before booking.
+- Separate labor and material costs.
+- Applicable taxes and platform fees.
+- Promotional discounts.
+- Area-specific pricing where justified.
+
+Display the complete estimated or confirmed payable amount before booking.
+
+For services requiring inspection, allow the worker to submit a detailed quotation that the customer must approve digitally before additional work begins.
+
+Workers must not be able to add unauthorized charges.
+
+Include a digital change-order system for additional work and materials, with customer approval, receipts, and an auditable record.
+
+Provide customers with itemized digital invoices in Pakistani rupees (PKR).
+
+## 9. Intelligent Booking and Worker Matching
+
+Create a streamlined booking experience.
+
+The customer should be able to:
+
+1. Select a service.
+2. Describe the problem.
+3. Upload photographs or videos.
+4. Enter or select a service address.
+5. Choose an available date and time.
+6. View the price and service terms.
+7. Select a preferred professional or automatic matching.
+8. Choose a payment method.
+9. Confirm the booking.
+10. Receive booking confirmation.
+
+Implement worker matching based on:
+
+- Relevant skills.
+- Verification status.
+- Availability.
+- Distance from the customer.
+- Customer ratings.
+- Previous performance.
+- Job completion reliability.
+- Service coverage area.
+- Customer preferences.
+- Current workload.
+
+Avoid unfairly penalizing new workers solely because they have fewer completed jobs.
+
+Support scheduled bookings, same-day bookings, recurring services, and emergency service requests.
+
+## 10. Complete Service Lifecycle
+
+Implement a real booking state machine:
+
+- Booking requested.
+- Payment authorization pending, where applicable.
+- Worker assigned.
+- Worker accepted.
+- Worker en route.
+- Worker arrived.
+- Arrival verified.
+- Inspection in progress.
+- Additional quotation awaiting approval.
+- Work in progress.
+- Completion requested.
+- Customer verification pending.
+- Service completed.
+- Payment settled.
+- Warranty active.
+- Disputed.
+- Cancelled.
+- Refunded.
+
+Every status transition must be validated by the backend and recorded with timestamps.
+
+Prevent unauthorized, invalid, or duplicate status transitions.
+
+## 11. OTP-Based Arrival and Completion Verification
+
+Implement two independent verification mechanisms.
+
+### Arrival OTP
+
+Generate a secure arrival OTP that the customer shares with the assigned worker after confirming their identity.
+
+This verifies that the correct worker has arrived at the service location.
+
+### Completion OTP
+
+Generate a separate completion OTP after the worker submits completion evidence.
+
+Before sharing the OTP, the customer must be able to:
+
+- Inspect completed work.
+- Review final charges.
+- Confirm approved additional expenses.
+- Report incomplete or unsatisfactory work.
+- Request support.
+
+Completion OTPs must be generated securely on the backend, expire automatically, have limited verification attempts, and be protected against replay attacks.
+
+Workers must never have direct access to customer OTPs.
+
+Do not automatically treat OTP confirmation as a waiver of warranty, refund eligibility, or consumer rights.
+
+Provide an audited alternative completion process for exceptional circumstances and customers unable to use OTPs.
+
+## 12. Customer Safety and Trust Center
+
+Create a dedicated Trust and Safety Center explaining how the platform protects customers.
+
+Include:
+
+- Worker identity verification.
+- Background screening.
+- Professional skills assessments.
+- Transparent pricing policies.
+- Secure payment procedures.
+- Service warranties.
+- Complaint resolution.
+- Customer privacy.
+- Emergency assistance.
+- Refund eligibility.
+- Professional conduct standards.
+
+### Safety Features
+
+Implement:
+
+- Worker identity card before arrival.
+- Assigned worker photograph and verification status.
+- Secure in-platform communication.
+- Booking sharing with trusted family members.
+- Optional consent-based location tracking during active jobs.
+- Suspicious behavior reporting.
+- Emergency support access.
+- Worker replacement requests.
+- Safety incident reporting.
+- Protection against harassment and misconduct.
+
+Location tracking must stop when the active service period ends.
+
+Clearly distinguish platform support from official emergency services.
+
+Offer customer preference for female professionals where available and operationally appropriate.
+
+Provide equivalent safety and incident-reporting protections for workers.
+
+## 13. Payment and Financial Protection
+
+Support payment methods relevant to Pakistan:
+
+- Cash on completion.
+- JazzCash.
+- Easypaisa.
+- Bank transfers.
+- Debit and credit cards through authorized payment gateways.
+- Raast-compatible payments where supported.
+
+Implement a secure payment architecture with:
+
+- Payment authorization and confirmation.
+- Payment transaction history.
+- Digital receipts.
+- Worker earnings.
+- Platform commission.
+- Refund processing.
+- Settlement reconciliation.
+- Duplicate-payment prevention.
+- Verified payment webhooks.
+- Idempotent payment operations.
+
+Where legally and technically supported by a licensed payment provider, implement payment authorization or delayed settlement until service completion.
+
+Do not operate an unlicensed escrow or wallet system.
+
+For cash payments, require appropriate payment confirmation and maintain an auditable transaction record.
+
+Never store raw card details, payment PINs, or sensitive financial credentials.
+
+Never simulate successful real payments when a payment gateway is not configured.
+
+## 14. Service Warranty and Quality Assurance
+
+Introduce a clearly defined workmanship warranty system.
+
+Allow administrators to configure warranty periods according to service type, such as 7, 15, or 30 days.
+
+Warranty coverage must specify:
+
+- Covered workmanship issues.
+- Exclusions.
+- Material and replacement-part responsibilities.
+- Claim submission deadlines.
+- Inspection procedures.
+- Available remedies.
+
+Allow customers to submit warranty claims with photographs, descriptions, and booking references.
+
+Support free rework for eligible workmanship defects, replacement professionals, partial refunds, and full refunds where justified.
+
+Do not advertise insurance, compensation guarantees, or financial protection that the business cannot actually provide.
+
+## 15. Complaints, Disputes, and Consumer Protection
+
+Build a complete dispute-resolution system.
+
+Customers must be able to report:
+
+- Poor workmanship.
+- Incomplete services.
+- Unauthorized charges.
+- Property damage.
+- Worker misconduct.
+- Late arrival.
+- No-show appointments.
+- Payment problems.
+- Safety concerns.
+
+Implement:
+
+- Unique complaint reference numbers.
+- Evidence uploads.
+- Complaint severity classification.
+- Assigned support agents.
+- Complaint status tracking.
+- Resolution deadlines.
+- Escalation workflows.
+- Refund decisions.
+- Worker responses.
+- Appeal mechanisms.
+- Complete audit history.
+
+High-priority safety complaints should receive immediate escalation during supported operating hours.
+
+Do not force customers to contact workers privately to resolve platform-related complaints.
+
+Publish clear cancellation, refund, warranty, and consumer protection policies.
+
+## 16. Authentic Reviews and Reputation System
+
+Only customers with eligible completed bookings should be able to submit verified reviews.
+
+Allow ratings for:
+
+- Work quality.
+- Professionalism.
+- Punctuality.
+- Communication.
+- Cleanliness.
+- Pricing transparency.
+- Overall satisfaction.
+
+Implement review moderation, fraudulent review detection, worker responses, and reporting mechanisms.
+
+Do not suppress legitimate negative reviews merely because they damage the platform's reputation.
+
+Create an internal quality monitoring system that identifies repeated complaints, missed appointments, unauthorized charges, and declining service quality.
+
+Serious misconduct should trigger investigation and appropriate account restrictions.
+
+## 17. Customer Dashboard
+
+Create a modern customer dashboard containing:
+
+- Upcoming bookings.
+- Active service tracking.
+- Booking history.
+- Favorite professionals.
+- Saved addresses.
+- Payment history.
+- Digital invoices.
+- Warranty claims.
+- Complaint tracking.
+- Notifications.
+- Profile and security settings.
+- Referral rewards.
+- Quick rebooking.
+- Customer support.
+
+Provide a clear, interactive booking timeline showing the current status and next expected action.
+
+## 18. Worker Dashboard
+
+Develop a mobile-friendly professional dashboard with:
+
+- New job requests.
+- Accepted and scheduled jobs.
+- Daily work calendar.
+- Navigation assistance.
+- Customer communication.
+- Arrival OTP verification.
+- Quotation submission.
+- Before-and-after photographs.
+- Completion OTP verification.
+- Earnings overview.
+- Commission breakdown.
+- Settlement history.
+- Customer ratings.
+- Performance analytics.
+- Availability settings.
+- Verification documents.
+- Training resources.
+- Support and dispute management.
+
+Provide workers with transparent earnings calculations and clear reasons for account restrictions or rejected applications.
+
+Design the worker experience for users with limited technical literacy and lower-end smartphones.
+
+## 19. Administrative Dashboard
+
+Build a comprehensive operations and management system.
+
+Include:
+
+- Total customers.
+- Total registered workers.
+- Verified and pending workers.
+- Active and completed bookings.
+- Revenue and commission.
+- Payment reconciliation.
+- Refund management.
+- Service category management.
+- Pricing management.
+- City and service area management.
+- Worker verification queue.
+- Customer complaints.
+- Warranty claims.
+- Fraud alerts.
+- Safety incidents.
+- Support tickets.
+- Promotional campaigns.
+- Website content management.
+- Notification management.
+- Role and permission management.
+- Audit logs.
+
+Include filters, search, pagination, date ranges, data exports, and actionable analytics.
+
+Sensitive administrative actions must require appropriate permissions and confirmation.
+
+## 20. Professional Website Structure
+
+Create fully designed and functional pages for:
+
+- Homepage.
+- All services.
+- Individual service details.
+- Search results.
+- Professional profiles.
+- Booking and checkout.
+- Live booking tracking.
+- Customer dashboard.
+- Worker registration.
+- Worker dashboard.
+- Administrative dashboard.
+- About us.
+- How it works.
+- Trust and Safety Center.
+- Pricing information.
+- Service warranty.
+- Help Center.
+- Frequently asked questions.
+- Contact us.
+- Complaint submission.
+- Business and commercial services.
+- Become a professional.
+- Privacy policy.
+- Terms and conditions.
+- Refund and cancellation policy.
+- Cookie and consent settings.
+- Custom 404 and error pages.
+
+Every navigation link, button, form, and call to action must perform its intended function.
+
+## 21. Homepage Design Requirements
+
+Create a premium, conversion-focused homepage.
+
+### Navigation
+
+Include a professional logo, city selector, service navigation, search, language selector, login, registration, and a prominent booking button.
+
+### Hero Section
+
+Use a strong headline such as:
+
+**Trusted Home Services, Right at Your Doorstep.**
+
+Supporting message:
+
+Book verified local professionals with transparent pricing, secure payments, and reliable customer support.
+
+Include:
+
+- Service search.
+- Location selection.
+- Popular service shortcuts.
+- Primary booking button.
+- Authentic professional service imagery.
+- Meaningful trust indicators.
+
+### Additional Homepage Sections
+
+Include:
+
+- Popular service categories.
+- How the platform works.
+- Featured verified professionals.
+- Transparent pricing examples.
+- Why customers should choose the platform.
+- Customer protection and warranty information.
+- Genuine customer testimonials when available.
+- Available service areas.
+- Emergency service information.
+- Business service packages.
+- Worker recruitment.
+- Frequently asked questions.
+- Professional footer with support and legal information.
+
+Do not display fabricated customer statistics, fake partnerships, misleading security certifications, or false claims of government approval.
+
+## 22. UI/UX and Visual Design System
+
+Create a sophisticated, modern, commercially credible design.
+
+Use a consistent design system with:
+
+- Deep navy or professional dark blue as the primary color.
+- Emerald green or teal for trust and successful actions.
+- Neutral white and light-gray backgrounds.
+- Accessible warning and error colors.
+- Professional typography.
+- Consistent iconography.
+- Generous but purposeful spacing.
+- Subtle shadows.
+- Refined card layouts.
+- Clear visual hierarchy.
+- High-quality service-related imagery.
+- Responsive navigation.
+- Skeleton loading states.
+- Helpful empty states.
+- Clear form validation.
+- Accessible modal dialogs.
+- Toast notifications.
+- Breadcrumb navigation where appropriate.
+
+Avoid excessive gradients, unnecessary glassmorphism, oversized headings, distracting animations, excessive rounded containers, and generic AI-generated visual patterns.
+
+The website should feel like a credible commercial service platform rather than a student project or experimental prototype.
+
+Support light and dark modes with persistent preferences.
+
+Follow WCAG 2.2 AA accessibility principles, including keyboard navigation, readable contrast, descriptive labels, focus indicators, and reduced-motion preferences.
+
+## 23. Pakistan-Specific Localization
+
+Support:
+
+- English.
+- Urdu with proper right-to-left layouts.
+- Roman Urdu for selected search and assistance features.
+- PKR currency formatting.
+- Pakistani phone number validation.
+- Local address formats.
+- City, locality, street, and landmark selection.
+- Pakistan Standard Time.
+- Local payment preferences.
+- Culturally appropriate content and imagery.
+
+Make booking possible even when customers cannot provide an exact street address by supporting landmarks, map pins, and additional directions.
+
+Optimize for low-bandwidth internet connections and budget smartphones.
+
+## 24. Intelligent Search and AI Assistance
+
+Implement intelligent service discovery with:
+
+- Search autocomplete.
+- Typo tolerance.
+- Category suggestions.
+- Urdu and Roman Urdu search.
+- Common household problem recognition.
+- Location-based service availability.
+- Relevant service recommendations.
+
+Integrate Gemini where appropriate to help customers:
+
+- Identify the likely service category.
+- Describe household problems.
+- Understand service inclusions.
+- Estimate which type of professional is required.
+- Navigate booking procedures.
+- Find relevant support information.
+
+Allow optional photo-based problem classification.
+
+AI-generated assessments must be presented as preliminary guidance, not guaranteed technical diagnoses.
+
+The AI must never invent prices, worker availability, verification results, policies, or booking confirmations. Retrieve authoritative information from the application's backend.
+
+For potentially dangerous electrical, gas, fire, or structural problems, provide appropriate safety guidance and recommend qualified professional assistance.
+
+Keep all AI API keys on the server.
+
+## 25. Communication and Notifications
+
+Implement:
+
+- Secure customer-worker messaging.
+- Booking confirmation notifications.
+- Appointment reminders.
+- Worker assignment notifications.
+- Arrival notifications.
+- OTP delivery.
+- Payment confirmations.
+- Warranty reminders.
+- Complaint updates.
+- Cancellation notifications.
+- Worker verification updates.
+
+Support in-app notifications, SMS, email, and WhatsApp Business integration where authorized providers are available.
+
+Provide notification preferences and separate essential transactional messages from marketing communications.
+
+Protect private phone numbers through masked communication where technically supported.
+
+## 26. Competitive Strategy
+
+Develop a strategy to overcome Pakistan's reliance on informal referrals, neighborhood technicians, and personal contacts.
+
+Differentiate the platform through:
+
+- Verified professional identities.
+- Transparent and standardized pricing.
+- Reduced bargaining.
+- Reliable appointment scheduling.
+- Digital accountability.
+- Documented service history.
+- Genuine customer reviews.
+- Professional conduct standards.
+- Workmanship warranties.
+- Centralized complaint resolution.
+- Secure payment options.
+- Customer support.
+- Convenient rebooking.
+
+Encourage repeat usage through loyalty benefits, favorite professionals, referral programs, maintenance reminders, and recurring service packages.
+
+Provide genuine value for workers through consistent job opportunities, professional recognition, training, transparent commissions, and reliable settlement.
+
+Do not use deceptive discounts, fake scarcity, hidden fees, manipulative countdowns, or misleading promotional claims.
+
+## 27. Business Model and Revenue Streams
+
+Design a sustainable marketplace business model supporting:
+
+- Commission on completed services.
+- Transparent booking or convenience fees.
+- Business maintenance contracts.
+- Recurring household maintenance packages.
+- Optional professional subscriptions.
+- Commercial property maintenance.
+- Emergency service premiums.
+- Clearly disclosed sponsored placements where appropriate.
+
+Administrators must be able to configure commissions, service fees, promotional discounts, and pricing rules.
+
+Maintain transparent financial records for both customers and professionals.
+
+## 28. Technical Architecture
+
+Use a modern, maintainable full-stack architecture compatible with Google AI Studio's available development environment.
+
+Preferred technology stack:
+
+- React and TypeScript.
+- Tailwind CSS or an equivalent maintainable styling system.
+- Reusable accessible UI components.
+- Node.js backend or supported server-side functions.
+- Firebase Authentication or another secure authentication provider.
+- Firestore or PostgreSQL for persistent data.
+- Secure cloud storage for uploaded documents and photographs.
+- Google Maps or another supported mapping provider.
+- Gemini API for optional intelligent features.
+- Secure REST APIs or equivalent server interfaces.
+
+Separate presentation, business logic, authentication, database access, and external integrations.
+
+Use reusable components, modular services, typed data models, centralized validation, consistent error handling, and environment-based configuration.
+
+Do not unnecessarily introduce multiple competing frameworks.
+
+## 29. Database Architecture
+
+Create persistent database models for:
+
+- Users and roles.
+- Customer profiles.
+- Worker profiles.
+- Verification applications.
+- Identity documents.
+- Service categories.
+- Services and pricing.
+- Cities and service areas.
+- Availability schedules.
+- Bookings.
+- Booking status history.
+- Worker assignments.
+- Quotations and change orders.
+- OTP verification records.
+- Payments and settlements.
+- Invoices.
+- Reviews.
+- Complaints and disputes.
+- Warranty claims.
+- Conversations and messages.
+- Notifications.
+- Promotions and referrals.
+- Safety incidents.
+- Administrative audit logs.
+- Platform settings.
+
+Implement appropriate relationships, indexes, uniqueness constraints, timestamps, and transactional operations.
+
+Prevent double bookings, duplicate payments, unauthorized modifications, and inconsistent booking states.
+
+## 30. Security and Privacy Requirements
+
+Treat cybersecurity and customer privacy as fundamental requirements.
+
+Implement:
+
+- Secure authentication.
+- Server-side authorization.
+- Multi-factor authentication for privileged accounts.
+- Secure session management.
+- Input validation and sanitization.
+- Rate limiting.
+- Protection against XSS, CSRF, injection, and broken access control.
+- Secure file uploads.
+- File type and size validation.
+- Private document storage.
+- Time-limited access to sensitive files.
+- Encryption in transit and at rest where supported.
+- Secure secrets management.
+- Administrative audit logging.
+- Fraud and abuse detection.
+- Account recovery.
+- Data retention and deletion policies.
+- Backup and recovery procedures.
+
+CNIC images, police certificates, private addresses, and financial records must never be publicly accessible.
+
+Do not place sensitive information in frontend source code, URLs, analytics events, browser logs, or public storage buckets.
+
+Collect only necessary personal information and provide clear consent notices.
+
+Design for compliance with applicable Pakistani laws, consumer protection obligations, payment regulations, and privacy requirements. Flag requirements that need professional legal review before launch.
+
+## 31. Performance and Scalability
+
+Optimize for:
+
+- Fast initial loading.
+- Mobile-first responsiveness.
+- Slow internet connections.
+- Lazy-loaded images.
+- Compressed assets.
+- Code splitting.
+- Efficient database queries.
+- Pagination.
+- Appropriate caching.
+- Background processing for notifications.
+- Reliable concurrent booking operations.
+- Graceful handling of external service failures.
+
+Target strong Core Web Vitals, including an LCP of 2.5 seconds or less, INP of 200 milliseconds or less, and CLS of 0.1 or less under appropriate testing conditions.
+
+Support expansion into multiple cities without rebuilding the application.
+
+## 32. SEO and Discoverability
+
+Implement:
+
+- Search-engine-friendly service pages.
+- Unique page titles and descriptions.
+- Semantic HTML.
+- Structured data where appropriate.
+- Sitemap.
+- Robots configuration.
+- Canonical URLs.
+- Social sharing metadata.
+- Location-specific landing pages.
+- Meaningful internal linking.
+
+Optimize for relevant searches such as plumber in Multan, electrician in Multan, AC repair in Multan, and verified home services in Pakistan.
+
+Do not create misleading location pages for cities where services are unavailable.
+
+## 33. Business Analytics and Success Metrics
+
+Provide actionable analytics for:
+
+- Customer acquisition.
+- Booking conversion rates.
+- Repeat booking rates.
+- Worker acceptance rates.
+- Worker utilization.
+- Average assignment time.
+- On-time arrival rates.
+- Service completion rates.
+- Customer satisfaction.
+- Complaint frequency.
+- Refund rates.
+- Warranty claim rates.
+- Average resolution time.
+- Revenue.
+- Gross marketplace transaction value.
+- Platform commission.
+- Contribution margin.
+- Customer retention.
+
+Include visual charts, meaningful filters, and operational alerts.
+
+Clearly distinguish actual production metrics from demonstration data.
+
+## 34. Error Handling and Operational Reliability
+
+Every feature must handle:
+
+- Network interruptions.
+- Invalid form submissions.
+- Expired authentication sessions.
+- Unavailable workers.
+- Failed payments.
+- Duplicate booking requests.
+- Incorrect OTPs.
+- Expired OTPs.
+- Cancelled appointments.
+- Failed document uploads.
+- Database errors.
+- Third-party API failures.
+- Unauthorized access.
+- Empty search results.
+
+Provide clear, human-readable error messages and appropriate recovery options.
+
+Do not expose internal stack traces or sensitive debugging information to customers.
+
+Never silently fail or display a success message for an unsuccessful operation.
+
+## 35. External Integration Rules
+
+For NADRA verification, police clearance, payment gateways, SMS, WhatsApp, mapping, and other external integrations:
+
+- Use official and authorized APIs where available.
+- Keep credentials and secrets server-side.
+- Provide documented configuration requirements.
+- Implement proper error handling.
+- Clearly distinguish sandbox mode from production mode.
+- Use manual operational workflows where authorized automation is unavailable.
+- Never fabricate verification or transaction results.
+- Never hardcode production credentials.
+- Disable unavailable production features gracefully.
+
+The application should remain usable when optional integrations are not configured.
+
+## 36. Development and Implementation Instructions
+
+Do not stop after generating a product plan.
+
+Proceed with actual implementation.
+
+Follow these phases:
+
+**Phase 1:** Establish architecture, database models, design system, navigation, authentication, and authorization.
+
+**Phase 2:** Build the service catalog, worker onboarding, verification workflows, and professional profiles.
+
+**Phase 3:** Implement booking, worker matching, scheduling, quotations, and booking status management.
+
+**Phase 4:** Implement payments, OTP verification, invoices, warranties, complaints, and customer protection.
+
+**Phase 5:** Complete customer, worker, administrator, verification, and support dashboards.
+
+**Phase 6:** Implement localization, notifications, search, AI assistance, accessibility, and performance improvements.
+
+**Phase 7:** Conduct comprehensive testing, security review, bug fixing, and deployment preparation.
+
+Maintain a functioning application throughout development.
+
+Do not remove working features when implementing new functionality.
+
+## 37. Testing and Quality Assurance
+
+Test the complete customer journey:
+
+Registration → Service selection → Booking → Worker assignment → Arrival verification → Quotation approval if required → Work completion → Completion OTP → Payment confirmation → Invoice → Review → Warranty or complaint.
+
+Also test:
+
+- Worker registration and approval.
+- Administrative permissions.
+- Booking cancellations.
+- Worker rejection and reassignment.
+- Failed payment recovery.
+- Duplicate booking prevention.
+- Refund processing.
+- Unauthorized data access.
+- Expired OTP handling.
+- Invalid state transitions.
+- Document privacy.
+- Mobile responsiveness.
+- Urdu right-to-left layouts.
+- Slow network behavior.
+- Keyboard accessibility.
+- External integration failures.
+
+Run available build checks, type checks, linting, unit tests, integration tests, and end-to-end tests.
+
+Resolve identified errors rather than hiding them.
+
+## 38. Strict Non-Negotiable Requirements
+
+- No dead buttons or non-functional navigation.
+- No fake authentication.
+- No fabricated verification badges.
+- No fake reviews or misleading statistics.
+- No simulated production payment success.
+- No exposed API keys.
+- No publicly accessible identity documents.
+- No unauthorized administrative access.
+- No unexplained additional charges.
+- No placeholder pages presented as completed features.
+- No reliance on local storage as the primary production database.
+- No unnecessary hardcoded business logic.
+- No broken mobile layouts.
+- No unhandled runtime errors.
+- No misleading safety or insurance guarantees.
+- No customer payment without clear pricing consent.
+- No unauthorized worker access to customer OTPs.
+
+Use clearly labeled demonstration data only in development or demonstration mode.
+
+## 39. Final Deliverables
+
+Deliver:
+
+- A functional full-stack web application.
+- A professional and consistent design system.
+- Responsive customer-facing pages.
+- Customer, worker, and administrative dashboards.
+- Secure authentication and authorization.
+- Persistent database architecture.
+- Complete booking lifecycle.
+- Worker verification workflows.
+- Payment integration architecture.
+- OTP-based service verification.
+- Complaint and warranty management.
+- Security and privacy protections.
+- API documentation.
+- Environment variable configuration example.
+- Database setup instructions.
+- Deployment instructions.
+- Testing documentation.
+- A production readiness checklist.
+- A list of external integrations requiring credentials, contracts, or regulatory approval.
+
+At the end, provide an implementation report distinguishing:
+
+1. Fully implemented and tested features.
+2. Implemented features requiring external configuration.
+3. Features requiring operational or regulatory approval.
+4. Known limitations and remaining development work.
+
+Do not claim that a feature is complete unless it has actually been implemented and appropriately tested.
+
+## 40. Final Product Standard
+
+The finished platform must demonstrate the credibility, reliability, visual sophistication, operational accountability, and technical quality expected from a serious commercial marketplace.
+
+Prioritize customer safety, transparent transactions, worker dignity, reliable service delivery, and long-term trust over decorative features.
+
+The ultimate objective is to transform Pakistan's fragmented informal home-service market into an organized, accessible, accountable, and professionally managed digital service ecosystem.
+
+Begin implementation now. Make reasonable technical decisions independently, document important assumptions, and resolve implementation issues systematically without compromising security or functionality.

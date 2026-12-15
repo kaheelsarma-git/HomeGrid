@@ -1,0 +1,8 @@
+{
+  "name": "HomeGrid",
+  "description": "Pakistan's trusted hyperlocal home services marketplace connecting households and businesses with verified local professionals — Har Ghar Ka Bharosa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
